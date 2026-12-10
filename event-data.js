@@ -133,7 +133,7 @@ window.WEDDING = {
     closesAt: '2027-06-01T23:59:59-04:00',
     // Paste the Google Apps Script web-app URL here (see README.md).
     // While empty, the form runs in preview mode and saves nothing.
-    endpoint: '',
+    endpoint: 'https://script.google.com/macros/s/AKfycbwnB0wNakZWsXh9bJAjNYNje_fLftqmcTytYWlcAopNa98KpqFBHVeHW9iCqcuOrLzj/exec',
   },
 
   hotel: {
