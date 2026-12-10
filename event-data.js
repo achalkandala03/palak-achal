@@ -103,7 +103,7 @@ window.WEDDING = {
     stay: 'We have a room block at Envue, Autograph Collection, on the Weehawken waterfront, with views across the Hudson to Midtown. The Sangeet is on its rooftop, so you’ll be right where the weekend begins.',
     around: [
       { text: 'Envue sits right beside the Port Imperial ferry terminal. NY Waterway ferries cross to Midtown Manhattan (West 39th Street) in about ten minutes, the most scenic way into the city.' },
-      { ifDays: ['day2'], text: 'The Rockleigh is about 30 to 40 minutes north of Envue by car. We’ll share transport details for the wedding day closer to the date.' },
+      { ifDays: ['day2'], text: 'On the wedding day, shuttles leave Envue for The Rockleigh at 1:30 PM and bring everyone back to the hotel after the reception. The Rockleigh is about 30 to 40 minutes north of Envue.' },
     ],
     help: 'Can’t find what you need, or have a question about travel or your stay? We’re happy to help.',
   },
@@ -115,10 +115,11 @@ window.WEDDING = {
     { q: 'Can I bring a plus-one?', a: 'The RSVP form asks whether you’re bringing a plus-one and their name. Your plus-one joins you on each day you’re attending.' },
     { q: 'What should I wear?', a: '{dresscodes}' },
     { q: 'I’ve never been to an Indian wedding. What should I expect?', a: 'Lots of colour, music, food and dancing! Each celebration has its own feel: {expect} Come ready to celebrate, and don’t be shy about joining the dance floor.' },
-    { ifDays: ['day2'], q: 'What is the Baraat?', a: 'The Baraat is the groom’s joyful procession to the wedding, with a dhol drummer, music and plenty of dancing. Everyone is welcome to join in, so wear comfortable shoes and be there by 3:00 PM.' },
     { q: 'Where should I stay?', a: 'We have a room block at {hotel} in Weehawken, New Jersey, at a group rate of $249 per night from August 25 to 28, 2027. Please book by Sunday, July 25, 2027 using the button on the Travel page or the home page.' },
+    { ifDays: ['day2'], q: 'How do I get to the wedding?', a: 'Shuttles will take guests from Envue to The Rockleigh, leaving the hotel at 1:30 PM on Friday, August 27, and bring everyone back to Envue after the reception.' },
+    { ifDays: ['day2'], q: 'Will there be food on the wedding day?', a: 'Brunch will be available at Envue from around 11:00 AM on Friday. During the wedding and cocktail hour there will be snacks, tea and coffee.' },
     { q: 'Which airport should I fly into?', a: 'We recommend Newark Liberty International (EWR). It’s the closest to Envue, about 25 to 35 minutes by Uber. LaGuardia (LGA) and JFK work too, but the ride is longer and pricier because you cross Manhattan. The Travel page has Uber and public transport options for all three.' },
-    { q: 'Will any events be outdoors?', a: 'The Sangeet is on the Envue rooftop, so a light layer for the evening is a good idea. It’s late summer, so expect warm days.' },
+    { q: 'Will any events be outdoors?', a: 'Yes. The Sangeet and the wedding will both be outdoors, weather permitting. A light layer for the evening and comfortable shoes are a good idea, and it’s late summer, so expect warm days.' },
     { q: 'Who can I ask if I have a question?', a: '{contact}' },
   ],
 
@@ -240,6 +241,7 @@ window.WEDDING = {
       dressCode: 'Traditional Indian',
       dressArt: 'art/dress-traditional.webp?v=5',
       events: [
+        { time: '1:30 PM', name: 'Shuttles leave Envue' },
         { time: '3:00 PM', name: 'Baraat', icon: 'art/icon-baraat.webp' },
         { time: '4:00–5:30 PM', name: 'Wedding ceremony', icon: 'art/icon-ceremony.webp' },
         { time: '6:00–7:30 PM', name: 'Cocktail hour', icon: 'art/icon-cocktail.webp' },
@@ -253,7 +255,7 @@ window.WEDDING = {
         end: '2027-08-28T00:30',
         location: 'The Rockleigh, 26 Paris Avenue, Rockleigh, NJ 07647',
         description:
-          '3:00 PM Baraat\n4:00–5:30 PM Wedding ceremony\n6:00–7:30 PM Cocktail hour\n7:30 PM–12:30 AM Reception\nDress code: Traditional Indian.',
+          '1:30 PM Shuttles leave Envue for The Rockleigh\n3:00 PM Baraat\n4:00–5:30 PM Wedding ceremony\n6:00–7:30 PM Cocktail hour\n7:30 PM–12:30 AM Reception\nShuttles return to Envue after the reception.\nDress code: Traditional Indian.',
       },
     },
   ],
