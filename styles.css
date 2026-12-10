@@ -509,3 +509,6 @@ html.opened .topnav { transform: translate(-50%, 0); }
 .steps { margin: 8px 0 0; padding-left: 20px; font-size: 17px; line-height: 1.45; }
 .steps li + li { margin-top: 4px; }
 .fineprint { margin-top: 18px; font-size: 15px; font-style: italic; line-height: 1.4; }
+
+/* group-rate line under the hotel booking button */
+.rate { margin-top: 14px; font-size: 17px; line-height: 1.45; }

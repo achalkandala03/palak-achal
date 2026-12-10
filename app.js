@@ -181,6 +181,8 @@
   hotelLink.href = H.url;
   $('#hotel-address').textContent = H.address;
   $('#hotel-note').textContent = H.locationNote;
+  $('#hotel-rate').textContent = H.rateNote || '';
+  $('#hotel-rate').hidden = !H.rateNote;
   $('#hotel-actions').innerHTML = H.bookingUrl
     ? `<a class="btn" href="${esc(H.bookingUrl)}" target="_blank" rel="noopener">Book in our room block</a>`
     : `<button class="btn" type="button" disabled>Booking link coming soon</button>`;

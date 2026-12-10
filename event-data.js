@@ -110,7 +110,7 @@ window.WEDDING = {
     { q: 'I’ve never been to an Indian wedding. What should I expect?', a: 'Lots of colour, music, food and dancing! Each celebration has its own feel: {expect} Come ready to celebrate, and don’t be shy about joining the dance floor.' },
     { ifDays: ['day2'], q: 'What is the Baraat?', a: 'The Baraat is the groom’s joyful procession to the wedding, with a dhol drummer, music and plenty of dancing. Everyone is welcome to join in, so wear comfortable shoes and be there by 3:00 PM.' },
     { ifDays: ['day3'], q: 'Do I need to come to Park Day?', a: 'Not at all. Park Day is a relaxed, optional afternoon in Central Park to unwind together after the wedding. Come if you can; we’ll understand if you need to head home.' },
-    { q: 'Where should I stay?', a: 'We have a room block at {hotel} in Weehawken, New Jersey. The booking link will be on the Travel page soon.' },
+    { q: 'Where should I stay?', a: 'We have a room block at {hotel} in Weehawken, New Jersey, at a group rate of $249 per night from August 25 to 28, 2027. Please book by Sunday, July 25, 2027 using the button on the Travel page or the home page.' },
     { q: 'Which airport should I fly into?', a: 'We recommend Newark Liberty International (EWR). It’s the closest to Envue, about 25 to 35 minutes by Uber. LaGuardia (LGA) and JFK work too, but the ride is longer and pricier because you cross Manhattan. The Travel page has Uber and public transport options for all three.' },
     { q: 'Will any events be outdoors?', a: 'The Sangeet is on a rooftop and Park Day is on the lawn, so a light layer for the evening and comfortable shoes for the grass are a good idea. It’s late summer, so expect warm days.' },
     { q: 'Who can I ask if I have a question?', a: '{contact}' },
@@ -133,7 +133,9 @@ window.WEDDING = {
     address: '550 Avenue at Port Imperial, Weehawken, NJ 07086',
     locationNote:
       'Envue is in Weehawken, New Jersey, across the Hudson from Midtown Manhattan (not in Manhattan itself). Please plan flights and rides with that in mind.',
-    bookingUrl: '', // paste the room-block link here to switch the button on
+    bookingUrl: 'https://app.marriott.com/resview2?id=1796130528582&key=GRP&app=resvlink', // Marriott group link
+    // shown under the booking button on the home and Travel pages
+    rateNote: 'Our group rate is $249 per night, from Wednesday, August 25 to Saturday, August 28, 2027. Please book by Sunday, July 25, 2027 to get this rate.',
   },
 
   contact: '', // e.g. 'Email us at hello@example.com'. Empty shows "coming soon".

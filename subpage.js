@@ -60,6 +60,7 @@
     $('#stay-book').innerHTML = H.bookingUrl
       ? `<a class="btn" href="${esc(H.bookingUrl)}" target="_blank" rel="noopener">Book in our room block</a>`
       : `<p class="soon">Booking link coming soon</p>`;
+    $('#stay-book').insertAdjacentHTML('beforeend', H.rateNote ? `<p class="rate">${esc(H.rateNote)}</p>` : '');
     $('#airport').innerHTML = T.airports.map((A) => `
       <article class="airport${A.pick ? ' pick' : ''}">
         <div class="code-row"><span class="code">${esc(A.code)}</span>
