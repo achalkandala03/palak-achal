@@ -390,6 +390,7 @@
     const allNo = W.days.every((d) => val(d.id) === 'No');
     const data = { name: val('name'), email: val('email').toLowerCase(), website: val('website') };
     ALL_DAYS.forEach((d) => { data[d.id] = invite.days.includes(d.id) ? val(d.id) : 'Not invited'; });
+    data.day3 = 'Not invited'; // Park Day was cancelled; the sheet keeps its column
     data.invite = invite.code;
     data.plusOne = allNo ? 'No' : val('plusOne');
     data.plusOneName = data.plusOne === 'Yes' ? val('plusOneName') : '';

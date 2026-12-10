@@ -29,8 +29,7 @@
   const expectBits = {
     haldi: 'the Haldi is an intimate morning where family bless the couple with turmeric paste;',
     day1: 'the Sangeet is an evening of music, performances and dancing;',
-    day2: 'the wedding day brings the Baraat, the ceremony, cocktails and a reception that goes late;',
-    day3: 'and Park Day is a laid-back picnic to wind down together.',
+    day2: 'and the wedding day brings the Baraat, the ceremony, cocktails and a reception that goes late.',
   };
   const vars = {
     deadline: W.rsvp.deadlineLabel,
