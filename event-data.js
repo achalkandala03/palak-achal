@@ -155,6 +155,11 @@ window.WEDDING = {
     curtainLeft: 'art/curtain-left.webp?v=2',
     curtainRight: 'art/curtain-right.webp?v=2',
     sceneHero: 'art/scene-hero.webp?v=4',
+    // wide screens (1024px and up): landscape opening
+    sceneHeroWide: 'art/scene-hero-wide.webp?v=1',
+    curtainsWide: 'art/curtains-wide.webp?v=1',
+    curtainWideLeft: 'art/curtain-wide-left.webp?v=1',
+    curtainWideRight: 'art/curtain-wide-right.webp?v=1',
     roses: 'art/floral-roses.webp',
     wisteria: 'art/wisteria.webp',
     divider: 'art/divider-pearls.webp',

@@ -560,3 +560,189 @@ html.gated, html.gated body { overflow: hidden; }
 
 /* Luca on his own (Haldi) */
 .dress.solo img { width: 96px; }
+
+/* Registry (honeymoon fund) */
+.registry-text { max-width: 34ch; margin: 14px auto 0; font-size: 22px; line-height: 1.45; text-wrap: pretty; }
+.registry .btn-primary { width: auto; padding-left: 28px; padding-right: 28px; }
+.registry .soon { margin-top: 4px; }
+.wide-only { display: none !important; }
+
+/* ---------- Wide opening (1024px and up): landscape scene, full-width doors and curtains ---------- */
+.tiebacks { display: none; pointer-events: none; }
+@media (min-width: 1024px) {
+  .hero.wide { --ratio: .5625; --sh: max(100vh, 100vw * .5625, 620px); min-height: 620px; background: var(--cream); }
+  @supports (height: 100svh) { .hero.wide { --sh: max(100svh, 100vw * .5625, 620px); } }
+  .hero.wide .stage-layer { width: calc(var(--sh) / var(--ratio)); margin-left: calc(var(--sh) / var(--ratio) / -2); }
+  .hero.wide .door-left { object-position: 100% 50%; }
+  .hero.wide .door-right { object-position: 0 50%; }
+  .hero.wide .monogram { font-size: 44px; }
+  .hero.wide .blossoms { display: none; }
+  /* the curtains are the frame here: they stay after gathering */
+  .hero.wide .curtains { transition: none; }
+  .hero.wide.open .curtains { opacity: 1; }
+  .hero.wide.done .curtains, .hero.wide.done .valance { display: block; }
+  .hero.wide .curtain-side { filter: drop-shadow(0 0 18px rgba(70, 50, 30, .35)); }
+  /* returning visitors skip the opening: show the curtains already gathered */
+  .hero.wide.skip .curtain-strip { transform: scaleX(var(--s)); }
+  .hero.wide.skip .tieback { opacity: 1; }
+  /* the valance is the top of the closed-curtain art: six pearl swags */
+  .hero.wide .valance {
+    --swag: #000 94%, transparent 100%;
+    -webkit-mask-image:
+      radial-gradient(ellipse 8.9% 11.2% at 7.6% 0, var(--swag)), radial-gradient(ellipse 8.9% 11.2% at 24.4% 0, var(--swag)),
+      radial-gradient(ellipse 8.9% 11.2% at 41.2% 0, var(--swag)), radial-gradient(ellipse 8.9% 11.2% at 58% 0, var(--swag)),
+      radial-gradient(ellipse 8.9% 11.2% at 74.8% 0, var(--swag)), radial-gradient(ellipse 8.9% 11.2% at 91.6% 0, var(--swag)),
+      linear-gradient(#000 0 3%, transparent 3%);
+    mask-image:
+      radial-gradient(ellipse 8.9% 11.2% at 7.6% 0, var(--swag)), radial-gradient(ellipse 8.9% 11.2% at 24.4% 0, var(--swag)),
+      radial-gradient(ellipse 8.9% 11.2% at 41.2% 0, var(--swag)), radial-gradient(ellipse 8.9% 11.2% at 58% 0, var(--swag)),
+      radial-gradient(ellipse 8.9% 11.2% at 74.8% 0, var(--swag)), radial-gradient(ellipse 8.9% 11.2% at 91.6% 0, var(--swag)),
+      linear-gradient(#000 0 3%, transparent 3%);
+  }
+  /* gold cord tie-backs at the pinch of each gathered curtain */
+  .hero.wide .tiebacks { display: block; }
+  .tieback {
+    position: absolute; top: calc(50% - 9px); height: 18px; width: 11.4%;
+    border-radius: 9px; opacity: 0; transition: opacity .6s ease 3.1s;
+    background: repeating-linear-gradient(115deg, #C9A45E 0 6px, #A9853F 6px 9px, #E0C27F 9px 12px);
+    box-shadow: 0 2px 6px rgba(70, 50, 30, .35);
+  }
+  .tieback.left { left: 0; }
+  .tieback.right { right: 0; }
+  .hero.wide.open .tieback { opacity: 1; }
+  /* names in the open linen sky, on one line */
+  .hero.wide .hero-text { top: calc(100% - var(--sh) * .82); bottom: auto; left: 0; right: 0; padding: 0 18%; }
+  .hero.wide h1 { font-size: clamp(64px, 6.2vw, 116px); margin: 10px 0 16px; }
+  .hero.wide h1 span { display: inline; }
+  .hero.wide h1 .amp { font-size: .7em; margin: 0 .12em; }
+  .hero.wide .hero-label { font-size: 16px; }
+  .hero.wide .hero-date { font-size: 20px; }
+}
+
+/* =====================================================================================
+   Type and layout system (December 2026 redesign)
+   One body style (upright, not italic), italic only as an accent, one label style, and on
+   wide screens full-width bands with content held to a 1200px measure.
+   ===================================================================================== */
+body { font-style: normal; font-size: 19px; line-height: 1.6; }
+p { text-wrap: pretty; }
+.label { font: 600 13px/1.5 var(--caps); letter-spacing: .26em; }
+.welcome-note, .invite-hosts, .venue-line, .schedule .place, .deadline, .lede, .eyebrow { font-style: italic; }
+.note { font-size: 17px; color: #5E5752; }
+.day-media { margin: 0; }
+
+/* invitation block (hosts, names, dates, welcome line, countdown) */
+.intro .divider { margin: 26px auto; }
+.welcome-note { font-size: 25px; line-height: 1.4; }
+.countdown { margin-top: 44px; }
+.countdown .label { margin-bottom: 14px; }
+
+/* plan your trip + registry share one band; stacked on phones */
+.duo-col + .duo-col { margin-top: 72px; padding-top: 64px; border-top: 1px solid rgba(184, 149, 90, .4); }
+.registry-text { font-size: 20px; max-width: 36ch; }
+
+@media (min-width: 1024px) {
+  body { font-size: 20px; }
+  .page:not(.subpage) { max-width: none; box-shadow: none; }
+  .topnav { width: 100%; padding-left: 48px; padding-right: 48px; }
+  html.opened:not(.past-hero) #topnav { transform: translate(-50%, -110%); }
+  .wide-only { display: inline-flex !important; }
+
+  .section { padding: 128px max(80px, calc(50% - 600px)); }
+  h2 { font-size: 56px; line-height: 1.08; }
+
+  /* invitation block */
+  .intro .floral { width: 380px; margin-bottom: 40px; }
+  .invite-hosts { font-size: 28px; }
+  .invite-names { font-size: 88px; margin: 12px 0 18px; }
+  .invite-dates { font-size: 18px; }
+  .intro .divider { width: 260px; margin: 40px auto; }
+  .welcome-note { font-size: 34px; max-width: 780px; margin: 0 auto; }
+  .countdown { margin-top: 72px; }
+  .medallions { gap: 40px; }
+  .medallion { max-width: 160px; }
+  .medallion .num { font-size: 48px; }
+  .medallion .unit { font-size: 12px; }
+
+  /* weekend at a glance */
+  #glance { padding-top: 104px; padding-bottom: 112px; }
+  .glance { max-width: 980px; margin: 22px auto 0; gap: 24px; }
+  .glance a { min-height: 196px; padding: 34px 16px 26px; }
+  .glance .g-day { font-size: 13px; }
+  .glance .g-date { font-size: 19px; }
+  .glance .g-title { font-size: 26px; }
+
+  /* each day: a framed picture on one side, the details on the other; sides alternate */
+  .day { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); padding: 0; text-align: left; align-items: stretch; }
+  .day:nth-of-type(even) .day-media { order: 2; }
+  .day:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+  /* the picture sits centred beside the details, so space is shared above and below it */
+  .day-media { display: flex; align-items: center; padding: 80px 40px 80px max(48px, calc(50vw - 660px)); }
+  .day:nth-of-type(even) .day-media { padding: 80px max(48px, calc(50vw - 660px)) 80px 40px; }
+  .day .scene {
+    width: 100%; margin: 0; border: 1px solid rgba(184, 149, 90, .5);
+    border-radius: 4px; box-shadow: 0 24px 60px rgba(74, 68, 64, .16);
+  }
+  .day-body { padding: 104px 64px; max-width: 620px; align-self: center; }
+  .day:nth-of-type(even) .day-body { justify-self: end; }
+  .day-body h2 { font-size: 64px; margin-top: 6px; }
+  .day .venue-line { font-size: 27px; margin-top: 4px; }
+  .day .tag { margin-top: 14px; }
+  .schedule { margin-top: 30px; }
+  .schedule .name, .timeline .name { font-size: 28px; }
+  .timeline { margin: 40px 0 0; max-width: 420px; }
+  .dress, .dress.solo { justify-content: flex-start; margin-top: 44px; }
+  .day-body .venue { margin-top: 40px; }
+  .day-body .note { max-width: 50ch; }
+  .day-body .actions { justify-content: flex-start; margin-top: 30px; }
+
+  /* where to stay */
+  .stay { padding: 0 0 128px; }
+  .stay .wisteria { width: 100%; height: 280px; object-fit: cover; object-position: 50% 0; margin: 0 0 40px; }
+  .stay > :not(.wisteria) { max-width: 720px; margin-left: auto; margin-right: auto; padding-left: 24px; padding-right: 24px; }
+  .stay h2 { font-size: 56px; }
+
+  /* plan your trip + registry side by side */
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 0; align-items: stretch; text-align: left; }
+  .duo-col { padding-right: 80px; }
+  .duo-col + .duo-col { margin-top: 0; padding: 0 0 0 80px; border-top: 0; border-left: 1px solid rgba(184, 149, 90, .45); }
+  .duo .glance a { text-align: center; }
+  .duo .plan-cards { --n: 2; max-width: none; margin: 34px 0 0; }
+  .duo .actions { justify-content: flex-start; }
+  .registry-text { font-size: 22px; max-width: 38ch; margin-left: 0; }
+
+  /* RSVP */
+  .rsvp-form, .rsvp-done, #rsvp .deadline { max-width: 600px; margin-left: auto; margin-right: auto; }
+  #rsvp .floral { width: 360px; }
+  .day-body .note { font-size: 18px; }
+  .footer { padding: 72px 24px 80px; }
+}
+
+/* Travel and FAQ match the home page on wide screens: full-width, content held to the same measure */
+@media (min-width: 1024px) {
+  .sub .page { max-width: none; box-shadow: none; }
+  .sub-grid { max-width: 1280px; margin: 0 auto; padding: 96px 80px 112px; column-gap: 96px; }
+  .sub .footer { border-top: 1px solid rgba(184, 149, 90, .35); }
+}
+
+/* Invitation on wide screens: an arched invitation card on the left, the countdown on the right */
+@media (min-width: 1024px) {
+  .intro {
+    display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 96px; align-items: center;
+    padding-top: 112px; padding-bottom: 112px;
+  }
+  .intro-card {
+    padding: 72px 56px 60px; background: #FBF8F4;
+    border: 1px solid var(--gold); border-radius: 280px 280px 10px 10px;
+    box-shadow: inset 0 0 0 8px #FBF8F4, inset 0 0 0 9px rgba(184, 149, 90, .45), 0 24px 60px rgba(74, 68, 64, .10);
+  }
+  .intro .floral { width: 300px; margin-bottom: 28px; }
+  .invite-names { font-size: 80px; }
+  .intro .divider { margin: 32px auto; }
+  .welcome-note { font-size: 30px; max-width: 520px; }
+  .countdown { margin-top: 0; }
+  .countdown .label { margin-bottom: 26px; }
+  .medallions { gap: 22px; }
+  .medallion { max-width: 150px; }
+  .today { font-size: 52px; }
+}

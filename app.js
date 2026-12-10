@@ -128,7 +128,8 @@
       : `<strong>${esc(d.venue)}</strong>`;
     return `
     <section class="section day${i % 2 ? ' panel' : ''}" id="${d.id}">
-      ${d.scene ? `<img class="scene" src="${esc(d.scene)}" width="1280" height="704" loading="lazy" alt="${esc(d.sceneAlt)}">` : ''}
+      ${d.scene ? `<div class="day-media"><img class="scene" src="${esc(d.scene)}" width="1280" height="704" loading="lazy" alt="${esc(d.sceneAlt)}"></div>` : ''}
+      <div class="day-body">
       <p class="label reveal"><span class="nw">${esc(d.weekday)}, ${esc(d.dateLabel)}</span> · <span class="nw">${esc(d.when)}</span></p>
       <h2 class="reveal">${esc(d.title)}</h2>
       ${d.timeline ? `<p class="venue-line reveal">at ${esc(d.venue)}</p>` : ''}
@@ -150,6 +151,7 @@
             <a href="${esc(googleCalUrl(d))}" target="_blank" rel="noopener">Google Calendar</a>
           </div>
         </div>
+      </div>
       </div>
     </section>`;
   }).join('');
@@ -204,7 +206,19 @@
     }
     return DRAPE[DRAPE.length - 1][1];
   };
-  const STRIPS = 64, TOP = 0.045; // strips start just under the valance, which never moves
+  // Wide screens get a landscape opening: the scene has no drawn drapes, so the curtains stay as the
+  // frame, gathering to this shape (fraction of the stage width) and caught by a gold tie-back.
+  const wide = window.matchMedia('(min-width: 1024px)').matches;
+  const DRAPE_WIDE = [[0, .16], [.2, .152], [.35, .128], [.5, .104], [.6, .116], [.8, .138], [1, .15]];
+  if (wide) {
+    DRAPE.length = 0; DRAPE.push(...DRAPE_WIDE);
+    $('#hero').classList.add('wide');
+    $$('.hero-scene').forEach((im) => { im.src = W.art.sceneHeroWide; im.width = 1920; im.height = 1080; });
+    $$('.valance').forEach((im) => { im.src = W.art.curtainsWide; im.width = 1920; im.height = 1080; });
+    $$('[data-curtain="curtainLeft"]').forEach((el) => { el.dataset.curtain = 'curtainWideLeft'; });
+    $$('[data-curtain="curtainRight"]').forEach((el) => { el.dataset.curtain = 'curtainWideRight'; });
+  }
+  const STRIPS = 64, TOP = wide ? 0.105 : 0.045; // strips start just under the valance, which never moves
   $$('[data-curtain]').forEach((side) => {
     const src = W.art[side.dataset.curtain];
     // Styles are set through el.style rather than a style="" attribute: hosts with a strict
@@ -213,7 +227,7 @@
     for (let i = 0; i < STRIPS; i++) {
       const y0 = TOP + (1 - TOP) * (i / STRIPS), h = (1 - TOP) / STRIPS, mid = y0 + h / 2;
       const scale = Math.min(1, (drapeAt(mid) + 0.004) / 0.5);
-      const lag = 0.15 * Math.min(1, Math.abs(mid - TIE) / 0.55); // tie-back leads, top and hem follow
+      const lag = 0.15 * Math.min(1, Math.abs(mid - (wide ? 0.5 : TIE)) / 0.55); // tie-back leads, top and hem follow
       const el = document.createElement('div');
       el.className = 'curtain-strip';
       const st = el.style;
@@ -263,6 +277,13 @@
   } else {
     $('#doors').addEventListener('click', openDoors);
     setTimeout(openDoors, 4500); // open on their own if nobody taps
+  }
+
+  // wide screens: keep the menu bar off the front page so the curtains and valance stay clear
+  if (wide) {
+    const past = () => root.classList.toggle('past-hero', window.scrollY > window.innerHeight * 0.6);
+    window.addEventListener('scroll', past, { passive: true });
+    past();
   }
 
   // links to the other pages carry the invite code along

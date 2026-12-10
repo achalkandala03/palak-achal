@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Cormorant+SC:wght@500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="art/door-left.webp">
   <link rel="preload" as="image" href="art/door-right.webp">
-  <link rel="stylesheet" href="styles.css?v=27">
+  <link rel="stylesheet" href="styles.css?v=39">
   <script>document.documentElement.classList.add('js', 'locked');</script>
 </head>
 <body>
@@ -37,7 +37,7 @@
       <h1><span data-bind="couple.first">Palak</span> <span class="amp">&amp;</span> <span data-bind="couple.second">Achal</span></h1>
       <p class="hero-date" data-bind="weddingDateLabel">August 27, 2027</p>
     </div>
-    <a class="scroll-cue" href="#welcome" aria-label="Scroll to the welcome note"><span>Scroll</span></a>
+    <a class="scroll-cue" href="#invitation" aria-label="Scroll to the invitation"><span>Scroll</span></a>
     <div class="curtains stage-layer" aria-hidden="true">
       <div class="curtain-side left" data-curtain="curtainLeft"></div>
       <div class="curtain-side right" data-curtain="curtainRight"></div>
@@ -45,6 +45,7 @@
     <link rel="preload" as="image" href="art/curtain-left.webp?v=2">
     <link rel="preload" as="image" href="art/curtain-right.webp?v=2">
     <img class="blossoms stage-layer" data-art="sceneHero" src="art/scene-hero.webp?v=4" width="864" height="1864" alt="">
+    <div class="tiebacks stage-layer" aria-hidden="true"><span class="tieback left"></span><span class="tieback right"></span></div>
     <img class="valance stage-layer" data-art="sceneHero" src="art/scene-hero.webp?v=4" width="864" height="1864" alt="">
     <button class="doors" id="doors" type="button" aria-label="Open the invitation">
       <img class="door door-left" data-art="doorLeft" src="art/door-left.webp" width="432" height="1864" alt="">
@@ -54,12 +55,26 @@
     </button>
   </header>
 
-  <!-- 3. Welcome -->
-  <section class="section" id="welcome">
+  <!-- 3. Invitation: hosts, names and dates, a welcome line and the countdown -->
+  <section class="section intro" id="invitation">
+    <div class="intro-card">
     <img class="floral reveal" data-art="roses" src="art/floral-roses.webp" width="400" height="110" alt="A garland of dusty-rose roses">
-    <p class="label reveal">Welcome</p>
-    <p class="welcome-note reveal" data-bind="welcome">We can’t wait to celebrate with the people we love most.</p>
+    <p class="invite-hosts reveal" data-bind="hosts">The Suri Family and The Kandala Family</p>
+    <p class="label reveal">invite you to celebrate the wedding of</p>
+    <h2 class="invite-names reveal"><span data-bind="couple.first">Palak</span> <span class="amp">&amp;</span> <span data-bind="couple.second">Achal</span></h2>
+    <p class="invite-dates reveal" id="invite-dates">August 26–27, 2027</p>
     <img class="divider reveal" data-art="divider" src="art/divider-pearls.webp" width="300" height="24" alt="">
+    <p class="welcome-note reveal" id="welcome" data-bind="welcome">We can’t wait to celebrate with the people we love most.</p>
+    </div>
+    <div class="countdown" id="countdown">
+      <p class="label reveal">Counting down to the ceremony</p>
+    <div class="medallions reveal" id="medallions" role="timer" aria-live="off">
+      <div class="medallion"><img data-art="medallion" src="art/medallion.webp" width="140" height="140" alt=""><span class="num" id="cd-days">–</span><span class="unit">Days</span></div>
+      <div class="medallion"><img data-art="medallion" src="art/medallion.webp" width="140" height="140" alt=""><span class="num" id="cd-hours">–</span><span class="unit">Hours</span></div>
+      <div class="medallion"><img data-art="medallion" src="art/medallion.webp" width="140" height="140" alt=""><span class="num" id="cd-mins">–</span><span class="unit">Minutes</span></div>
+    </div>
+    <p class="today reveal" id="cd-today" hidden>Today’s the day</p>
+    </div>
   </section>
 
   <!-- 3b. Our story (built from event-data.js) -->
@@ -67,26 +82,6 @@
     <p class="label reveal">Our story</p>
     <h2 class="reveal">How we got here</h2>
     <ol class="story" id="story-list"></ol>
-  </section>
-
-  <!-- 4. Countdown -->
-  <section class="section panel" id="countdown">
-    <p class="label reveal">Counting down to the ceremony</p>
-    <div class="medallions reveal" id="medallions" role="timer" aria-live="off">
-      <div class="medallion"><img data-art="medallion" src="art/medallion.webp" width="140" height="140" alt=""><span class="num" id="cd-days">–</span><span class="unit">Days</span></div>
-      <div class="medallion"><img data-art="medallion" src="art/medallion.webp" width="140" height="140" alt=""><span class="num" id="cd-hours">–</span><span class="unit">Hours</span></div>
-      <div class="medallion"><img data-art="medallion" src="art/medallion.webp" width="140" height="140" alt=""><span class="num" id="cd-mins">–</span><span class="unit">Minutes</span></div>
-    </div>
-    <p class="today reveal" id="cd-today" hidden>Today’s the day</p>
-  </section>
-
-  <!-- 5. Invitation -->
-  <section class="section" id="invitation">
-    <p class="invite-hosts reveal" data-bind="hosts">The Suri Family and The Kandala Family</p>
-    <p class="label reveal">invite you to celebrate the wedding of</p>
-    <h2 class="invite-names reveal"><span data-bind="couple.first">Palak</span> <span class="amp">&amp;</span> <span data-bind="couple.second">Achal</span></h2>
-    <img class="divider reveal" data-art="divider" src="art/divider-pearls.webp" width="300" height="24" alt="">
-    <p class="invite-dates reveal" id="invite-dates">August 26–27, 2027</p>
   </section>
 
   <!-- 6. Weekend at a glance -->
@@ -109,8 +104,8 @@
     <p class="note rate reveal" id="hotel-rate" hidden></p>
   </section>
 
-  <!-- 10b. Plan your trip: links to the Travel and FAQ pages -->
-  <section class="section" id="plan">
+  <!-- 10b. Before you go: Travel and FAQ cards -->
+  <section class="section panel" id="plan">
     <p class="label reveal">Before you go</p>
     <h2 class="reveal">Plan your trip</h2>
     <nav class="glance plan-cards reveal" aria-label="More pages">
@@ -187,7 +182,7 @@
   </footer>
 
 </main>
-<script src="event-data.js?v=28"></script>
-<script src="gate.js?v=4" data-then="app.js?v=24"></script>
+<script src="event-data.js?v=31"></script>
+<script src="gate.js?v=4" data-then="app.js?v=29"></script>
 </body>
 </html>
