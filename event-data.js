@@ -25,9 +25,9 @@ window.WEDDING = {
   // invite group it opens. Don't type passwords here: run  python3 tools/set-passwords.py  to change them.
   // Remove this whole block to switch the password screen off.
   passwords: {
-    'e33365b1cea4745c96a09a211ab0a571bdfda30f212430bd5be4892e143bc091': 'haldi-f5n8',     // A: every event
-    'df16b88dbc7e384232fc1ebf1ec73d8127cd1a38319b8deaa81779c3cca6e6ab': 'celebrate-k4m8', // B: Sangeet and wedding
-    '4d6ae48365fb8b5d5a484b9e05b6e5f01840661ce30a072d339f8720011d6b89': 'wedding-x9d3',   // C: wedding day only
+    '80108f61a6968056dd462dfc26c22b8ef8a6b149015bca0686c6704fd1cd5c2e': 'haldi-f5n8',     // A: every event
+    '0ef5fa63c286759a4682997c9ece0e2a6ad3d8625068c29987f4d33aa781dddd': 'celebrate-k4m8', // B: Sangeet and wedding
+    '9b76662f908d3e1aa722772926c52275e488fc51b9317b4d1aff089049f50568': 'wedding-x9d3',   // C: wedding day only
   },
 
   // Our story is written but switched off for now; set to true to show it under the welcome note.

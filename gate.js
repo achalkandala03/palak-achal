@@ -1,6 +1,6 @@
 // Password screen. Guests type the password from their invitation; it picks which events they see
 // (see `passwords` in event-data.js). The page's own script (data-then) only loads once they're in.
-// The device remembers the password, so guests type it once. Change passwords with tools/set-passwords.py.
+// Passwords are case-sensitive. The device remembers the password, so guests type it once. Change passwords with tools/set-passwords.py.
 (() => {
   const W = window.WEDDING;
   const me = document.currentScript;
@@ -54,7 +54,7 @@
   setTimeout(() => input.focus(), 50);
 
   async function digest(text) {
-    const bytes = new TextEncoder().encode('palak-achal:' + text.trim().toLowerCase());
+    const bytes = new TextEncoder().encode('palak-achal:' + text.trim()); // capitals must match
     const buf = await crypto.subtle.digest('SHA-256', bytes);
     return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
   }
