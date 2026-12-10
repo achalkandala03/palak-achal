@@ -46,7 +46,13 @@
       <p class="gate-date">August 2027</p>
       <form class="gate-form" novalidate>
         <label for="gate-pw">Please enter the password from your invitation</label>
-        <input id="gate-pw" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
+        <div class="pw-wrap">
+          <input id="gate-pw" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+          <button class="pw-toggle" type="button" aria-label="Show password" aria-pressed="false" aria-controls="gate-pw">
+            <svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>
+            <svg class="eye-shut" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/><path d="M3 3l18 18"/></svg>
+          </button>
+        </div>
         <button class="btn btn-primary" type="submit">Enter</button>
         <p class="error" id="gate-error" role="alert" hidden></p>
       </form>
@@ -55,6 +61,16 @@
   const input = gate.querySelector('#gate-pw');
   const error = gate.querySelector('#gate-error');
   setTimeout(() => input.focus(), 50);
+
+  // eye button: show or hide what's typed (passwords are case-sensitive, so it helps to check)
+  const toggle = gate.querySelector('.pw-toggle');
+  toggle.addEventListener('click', () => {
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    toggle.setAttribute('aria-pressed', String(show));
+    toggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    input.focus();
+  });
 
   async function digest(text) {
     const bytes = new TextEncoder().encode('palak-achal:' + text.trim()); // capitals must match
