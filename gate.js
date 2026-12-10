@@ -27,6 +27,9 @@
     document.body.appendChild(s);
   }
 
+  // Quiet reset for the couple: open any page with ?reset on the end to see the password screen again
+  if (new URLSearchParams(location.search).has('reset')) { store.clear(); history.replaceState(null, '', location.pathname); }
+
   if (!W.passwords) { run(''); return; }          // no passwords set: open to everyone
   const saved = store.get();
   if (saved && W.invites[saved]) { run(saved); return; }
