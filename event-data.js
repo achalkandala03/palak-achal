@@ -241,7 +241,7 @@ window.WEDDING = {
       dressCode: 'Traditional Indian',
       dressArt: 'art/dress-traditional.webp?v=5',
       events: [
-        { time: '1:30 PM', name: 'Shuttles leave Envue' },
+        { time: '1:30 PM', name: 'Shuttles leave Envue', icon: 'art/icon-shuttle.webp' },
         { time: '3:00 PM', name: 'Baraat', icon: 'art/icon-baraat.webp' },
         { time: '4:00–5:30 PM', name: 'Wedding ceremony', icon: 'art/icon-ceremony.webp' },
         { time: '6:00–7:30 PM', name: 'Cocktail hour', icon: 'art/icon-cocktail.webp' },
