@@ -178,6 +178,8 @@ window.WEDDING = {
       scene: 'art/scene-haldi.webp',
       sceneAlt: 'Embroidered illustration of a haldi set-up on a sunny patio: a low wooden stool draped in yellow before strands of marigold garlands, brass bowls of turmeric paste and a marigold rangoli',
       venue: 'Suri House',
+      dressArt: 'art/luca-haldi.webp', // no dress code: just Luca in his marigold garland
+      dressAlt: 'Embroidered illustration of Luca, the couple’s goldendoodle, wearing a marigold garland',
       note: 'Palak’s parents’ home, where her story began. Come spend a sunny morning with our nearest and dearest, sharing turmeric, laughter and blessings before the celebrations begin. We’ll send you the address personally.',
       events: [{ time: '10:00 AM', name: 'Turmeric, marigolds & blessings' }],
       rsvpLabel: 'Haldi',
@@ -207,7 +209,7 @@ window.WEDDING = {
       mapsQuery: 'Envue, Autograph Collection, 550 Avenue at Port Imperial, Weehawken, NJ 07086',
       note: 'Envue is in Weehawken, New Jersey, across the Hudson from Midtown Manhattan (not in Manhattan itself).',
       dressCode: 'Indo-Western',
-      dressArt: 'art/dress-indo-western.webp?v=3',
+      dressArt: 'art/dress-indo-western.webp?v=5',
       events: [
         { time: 'From 4:00 PM', name: 'Arrival and hotel check-in', place: 'Envue, Autograph Collection' },
         { time: '7:00–11:00 PM', name: 'Sangeet', place: 'Envue Rooftop' },
@@ -239,7 +241,7 @@ window.WEDDING = {
       address: '26 Paris Avenue, Rockleigh, NJ 07647',
       mapsQuery: 'The Rockleigh, 26 Paris Avenue, Rockleigh, NJ 07647',
       dressCode: 'Traditional Indian',
-      dressArt: 'art/dress-traditional.webp?v=3',
+      dressArt: 'art/dress-traditional.webp?v=5',
       events: [
         { time: '3:00 PM', name: 'Baraat', icon: 'art/icon-baraat.webp' },
         { time: '4:00–5:30 PM', name: 'Wedding ceremony', icon: 'art/icon-ceremony.webp' },
@@ -273,7 +275,7 @@ window.WEDDING = {
       mapsQuery: 'Sheep Meadow, Central Park, New York, NY',
       note: 'Exact meeting point and entrance to come.',
       dressCode: 'Casual',
-      dressArt: 'art/dress-casual.webp?v=3',
+      dressArt: 'art/dress-casual.webp?v=5',
       events: [{ time: '2:00 PM', name: 'Park Day' }],
       rsvpLabel: 'Park Day',
       rsvpDate: 'Sat, Aug 28, optional',

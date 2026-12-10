@@ -134,8 +134,9 @@
       ${d.timeline ? `<p class="venue-line reveal">at ${esc(d.venue)}</p>` : ''}
       ${d.optional ? `<p class="reveal"><span class="tag">Optional</span></p>` : ''}
       <div class="reveal">${schedule(d)}</div>
+      ${!d.dressCode && d.dressArt ? `<div class="dress solo reveal"><img src="${esc(d.dressArt)}" width="480" height="480" loading="lazy" alt="${esc(d.dressAlt || '')}"></div>` : ''}
       ${d.dressCode ? `<div class="dress reveal">
-        ${d.dressArt ? `<img src="${esc(d.dressArt)}" width="640" height="560" loading="lazy" alt="Embroidered illustration of two guests dressed in ${esc(d.dressCode)} attire">` : ''}
+        ${d.dressArt ? `<img src="${esc(d.dressArt)}" width="800" height="560" loading="lazy" alt="Embroidered illustration of two guests dressed in ${esc(d.dressCode)} attire, with their goldendoodle Luca">` : ''}
         <div><p class="label">Dress code</p><p class="dress-name">${esc(d.dressCode)}</p></div>
       </div>` : ''}
       <p class="venue reveal">${venue}${d.address ? `<br>${esc(d.address)}` : ''}</p>
