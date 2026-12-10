@@ -234,7 +234,6 @@ window.WEDDING = {
       events: [
         { time: '3:00 PM', name: 'Baraat', icon: 'art/icon-baraat.webp' },
         { time: '4:00–5:30 PM', name: 'Wedding ceremony', icon: 'art/icon-ceremony.webp' },
-        { time: '5:30–6:00 PM', name: 'Photos', icon: 'art/icon-photos.webp' },
         { time: '6:00–7:30 PM', name: 'Cocktail hour', icon: 'art/icon-cocktail.webp' },
         { time: '7:30 PM–12:30 AM', name: 'Reception', icon: 'art/icon-reception.webp' },
       ],
@@ -246,7 +245,7 @@ window.WEDDING = {
         end: '2027-08-28T00:30',
         location: 'The Rockleigh, 26 Paris Avenue, Rockleigh, NJ 07647',
         description:
-          '3:00 PM Baraat\n4:00–5:30 PM Wedding ceremony\n5:30–6:00 PM Photos\n6:00–7:30 PM Cocktail hour\n7:30 PM–12:30 AM Reception\nDress code: Traditional Indian.',
+          '3:00 PM Baraat\n4:00–5:30 PM Wedding ceremony\n6:00–7:30 PM Cocktail hour\n7:30 PM–12:30 AM Reception\nDress code: Traditional Indian.',
       },
     },
     {
