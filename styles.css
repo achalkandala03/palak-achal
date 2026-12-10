@@ -512,3 +512,36 @@ html.opened .topnav { transform: translate(-50%, 0); }
 
 /* group-rate line under the hotel booking button */
 .rate { margin-top: 14px; font-size: 17px; line-height: 1.45; }
+
+/* ---------- Password screen ---------- */
+html.gated, html.gated body { overflow: hidden; }
+.gate {
+  position: fixed; inset: 0; z-index: 100; overflow-y: auto;
+  display: grid; place-items: center;
+  padding: max(24px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  background-color: var(--sage);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.04) 0 1px, transparent 1px 3px);
+  transition: opacity .6s ease;
+}
+.gate.leaving { opacity: 0; pointer-events: none; }
+.gate-card {
+  width: 100%; max-width: 400px; padding: 34px 28px 30px; text-align: center;
+  background: var(--cream); border: 1px solid var(--gold); border-radius: 160px 160px 8px 8px;
+  box-shadow: inset 0 0 0 6px var(--cream), inset 0 0 0 7px rgba(184,149,90,.45), 0 20px 60px rgba(40,50,30,.35);
+}
+.gate-floral { width: 70%; margin: 18px auto 16px; mix-blend-mode: multiply; }
+.gate-names { margin: 6px 0 4px; font: 300 46px/1.05 var(--serif); font-style: normal; }
+.gate-date { font: 600 14px/1.4 var(--caps); letter-spacing: .24em; text-transform: uppercase; color: var(--gold-deep); }
+.gate-form { margin-top: 26px; display: grid; gap: 12px; text-align: left; }
+.gate-form label { font-size: 19px; line-height: 1.35; text-align: center; }
+.gate-form input {
+  width: 100%; min-height: 50px; padding: 10px 14px;
+  font: 400 20px/1.2 var(--serif); font-style: normal; letter-spacing: .06em; color: var(--ink);
+  background: #FBF8F4; border: 1px solid var(--gold); border-radius: 6px;
+}
+.gate-form .btn { width: 100%; }
+.gate-form .error { text-align: center; }
+.footer-switch { margin-top: 14px; font-size: 16px; }
+.footer-switch a { text-decoration-color: var(--gold); text-underline-offset: 4px; }
