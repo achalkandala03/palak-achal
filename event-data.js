@@ -32,6 +32,7 @@ window.WEDDING = {
 
   // Our story is written but switched off for now; set to true to show it under the welcome note.
   showStory: false,
+  glanceStyle: 'calendar', // weekend at a glance: 'calendar' (arches per day), 'cards' or 'ribbon'
 
   // Our story: one line per moment, shown as a gold timeline under the welcome note.
   // `quote` is optional and shows in italics after the text.
@@ -236,6 +237,7 @@ window.WEDDING = {
       title: 'The Wedding',
       glance: 'Wedding',
       glanceWhen: 'Afternoon', // short form for the glance card (the section heading keeps the full wording)
+      glanceItems: [{ when: 'Afternoon', name: 'Wedding' }, { when: 'Evening', name: 'Reception' }], // calendar layout: one row each
       optional: false,
       timeline: true,
       scene: 'art/scene-rockleigh.webp?v=2',

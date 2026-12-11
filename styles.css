@@ -760,3 +760,45 @@ p { text-wrap: pretty; }
 
 /* glance cards: every line stays on one line so the three cards match */
 .glance .g-day, .glance .g-date, .glance .g-title { white-space: nowrap; }
+
+/* ---------- Weekend at a glance: alternative layouts (preview with ?glance=ribbon or ?glance=calendar) ---------- */
+/* 1. Ribbon: a gold line with a pearl for each event (vertical on phones, across on computers) */
+.ribbon { position: relative; display: grid; gap: 30px; max-width: 320px; margin: 30px auto 0; padding-left: 40px; text-align: left; }
+.ribbon::before { content: ''; position: absolute; left: 11px; top: 10px; bottom: 10px; width: 1px; background: var(--gold); }
+.ribbon .stop { position: relative; display: flex; flex-direction: column; text-decoration: none; }
+.ribbon .r-pearl {
+  position: absolute; left: -38px; top: 2px; width: 19px; height: 19px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #F3EBE2 55%, #CDBFB1); box-shadow: 0 1px 4px rgba(74,68,64,.35);
+}
+.ribbon .r-date { font: 600 12px/1.4 var(--caps); letter-spacing: .2em; text-transform: uppercase; color: var(--gold-deep); }
+.ribbon .r-when { font-size: 17px; margin-top: 2px; }
+.ribbon .r-title { font: 400 italic 26px/1.15 var(--serif); margin-top: 2px; }
+
+/* 3. Programme: one column per day, like a printed order of events */
+.programme { display: grid; gap: 22px; max-width: 360px; margin: 28px auto 0; }
+.p-day {
+  padding: 64px 28px 30px; background: var(--cream); border: 1px solid var(--gold); border-radius: 200px 200px 8px 8px;
+  box-shadow: inset 0 0 0 6px var(--cream), inset 0 0 0 7px rgba(184,149,90,.45); text-align: center;
+}
+.p-weekday { font: 600 13px/1.4 var(--caps); letter-spacing: .26em; text-transform: uppercase; color: var(--gold-deep); }
+.p-date { font: 300 34px/1.1 var(--serif); margin-top: 2px; }
+.p-day ul { list-style: none; margin: 18px 0 0; padding: 0; }
+.p-day li { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 0; border-top: 1px solid rgba(184,149,90,.4); }
+.p-when { font: 600 12px/1.4 var(--caps); letter-spacing: .2em; text-transform: uppercase; color: var(--gold-deep); white-space: nowrap; }
+.p-day a { font: 400 italic 26px/1.2 var(--serif); text-decoration: none; }
+
+@media (min-width: 1024px) {
+  .ribbon { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 0; max-width: 980px; padding: 0; margin-top: 44px; text-align: center; }
+  .ribbon::before { left: 16.6%; right: 16.6%; top: 9px; bottom: auto; width: auto; height: 1px; }
+  .ribbon .stop { align-items: center; padding-top: 40px; }
+  .ribbon .r-pearl { left: 50%; top: 0; margin-left: -10px; }
+  .ribbon .r-date { font-size: 13px; }
+  .ribbon .r-when { font-size: 19px; }
+  .ribbon .r-title { font-size: 34px; }
+
+  .programme { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 32px; max-width: 900px; margin-top: 40px; }
+  .programme { max-width: 760px; }
+  .p-day { padding: 84px 48px 34px; border-radius: 300px 300px 10px 10px; }
+  .p-date { font-size: 44px; }
+  .p-day a { font-size: 30px; }
+}

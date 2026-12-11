@@ -105,9 +105,33 @@
   // ---------- weekend at a glance ----------
   $('#glance').hidden = W.days.length < 2;
   $('#glance-cards').style.setProperty('--n', String(W.days.length === 4 ? 2 : W.days.length)); // four cards sit 2 × 2
-  $('#glance-cards').innerHTML = W.days.map((d) =>
-    `<a href="#${d.id}"><span class="g-day">${esc(d.shortDate)}</span><span class="g-date">${esc(d.glanceWhen || d.when)}</span>` +
-    `<span class="g-title">${esc(d.glance)}</span>${d.optional ? '<span class="g-opt">Optional</span>' : ''}</a>`).join('');
+  // Layout: 'cards' (arches), 'ribbon' (gold line with a pearl per event) or 'calendar' (one column per day).
+  // ?glance=ribbon or ?glance=calendar in the address previews another layout without changing the site.
+  const glanceStyle = new URLSearchParams(location.search).get('glance') || W.glanceStyle || 'cards';
+  const nav = $('#glance-cards');
+  if (glanceStyle === 'ribbon') {
+    nav.className = 'ribbon reveal';
+    nav.innerHTML = W.days.map((d) =>
+      `<a class="stop" href="#${d.id}"><span class="r-pearl" aria-hidden="true"></span>` +
+      `<span class="r-date">${esc(d.shortDate)}</span><span class="r-when">${esc(d.glanceWhen || d.when)}</span>` +
+      `<span class="r-title">${esc(d.glance)}</span></a>`).join('');
+  } else if (glanceStyle === 'calendar') {
+    nav.className = 'programme reveal';
+    const byDay = [];
+    W.days.forEach((d) => {
+      const last = byDay[byDay.length - 1];
+      if (last && last.date === d.dateLabel) last.items.push(d); else byDay.push({ weekday: d.weekday, date: d.dateLabel, items: [d] });
+    });
+    nav.innerHTML = byDay.map((g) =>
+      `<div class="p-day"><p class="p-weekday">${esc(g.weekday)}</p><p class="p-date">${esc(g.date)}</p><ul>` +
+      g.items.flatMap((d) => (d.glanceItems || [{ when: d.glanceWhen || d.when, name: d.glance }]).map((it) =>
+        `<li><span class="p-when">${esc(it.when)}</span><a href="#${d.id}">${esc(it.name)}</a></li>`)).join('') +
+      `</ul></div>`).join('');
+  } else {
+    nav.innerHTML = W.days.map((d) =>
+      `<a href="#${d.id}"><span class="g-day">${esc(d.shortDate)}</span><span class="g-date">${esc(d.glanceWhen || d.when)}</span>` +
+      `<span class="g-title">${esc(d.glance)}</span>${d.optional ? '<span class="g-opt">Optional</span>' : ''}</a>`).join('');
+  }
 
   // ---------- day sections ----------
   function schedule(d) {
