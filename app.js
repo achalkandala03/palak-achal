@@ -106,7 +106,7 @@
   $('#glance').hidden = W.days.length < 2;
   $('#glance-cards').style.setProperty('--n', String(W.days.length === 4 ? 2 : W.days.length)); // four cards sit 2 × 2
   $('#glance-cards').innerHTML = W.days.map((d) =>
-    `<a href="#${d.id}"><span class="g-day">${esc(d.shortDate)}</span><span class="g-date">${esc(d.when)}</span>` +
+    `<a href="#${d.id}"><span class="g-day">${esc(d.shortDate)}</span><span class="g-date">${esc(d.glanceWhen || d.when)}</span>` +
     `<span class="g-title">${esc(d.glance)}</span>${d.optional ? '<span class="g-opt">Optional</span>' : ''}</a>`).join('');
 
   // ---------- day sections ----------

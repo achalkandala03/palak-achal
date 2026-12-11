@@ -757,3 +757,6 @@ p { text-wrap: pretty; }
 @media (max-width: 360px) {
   .glance .g-day { font-size: 10px; letter-spacing: .06em; }
 }
+
+/* glance cards: every line stays on one line so the three cards match */
+.glance .g-day, .glance .g-date, .glance .g-title { white-space: nowrap; }

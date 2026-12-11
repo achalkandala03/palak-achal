@@ -202,7 +202,7 @@ window.WEDDING = {
       dateLabel: 'August 26',
       shortDate: 'Thu, Aug 26',
       title: 'Arrival & Sangeet',
-      glance: 'Arrival & Sangeet',
+      glance: 'Sangeet',
       optional: false,
       scene: 'art/scene-envue.webp?v=2',
       sceneAlt: 'Embroidered illustration of the Envue rooftop at night, with string lights and the Manhattan skyline across the river',
@@ -234,7 +234,8 @@ window.WEDDING = {
       dateLabel: 'August 27',
       shortDate: 'Fri, Aug 27',
       title: 'The Wedding',
-      glance: 'Wedding & Reception',
+      glance: 'Wedding',
+      glanceWhen: 'Afternoon', // short form for the glance card (the section heading keeps the full wording)
       optional: false,
       timeline: true,
       scene: 'art/scene-rockleigh.webp?v=2',
