@@ -746,3 +746,14 @@ p { text-wrap: pretty; }
   .medallion { max-width: 150px; }
   .today { font-size: 52px; }
 }
+
+/* "Weekend at a glance" on phones: three narrow cards, so the gold date line is tighter and never spills */
+@media (max-width: 1023px) {
+  .glance a { padding-left: 8px; padding-right: 8px; min-width: 0; }
+  .glance .g-day { font-size: 11px; letter-spacing: .1em; white-space: nowrap; }
+  .glance .g-date { font-size: 14px; }
+  .glance .g-title { font-size: 17px; }
+}
+@media (max-width: 360px) {
+  .glance .g-day { font-size: 10px; letter-spacing: .06em; }
+}
