@@ -8,8 +8,6 @@
   --gold: #B8955A;
   --gold-deep: #7A5F30;   /* gold dark enough for small text on cream/blush */
   --sea: #6F9A91;
-  --clay: #C49A86;       /* warm rose-clay behind the password card and the page on wide screens */
-  --clay-deep: #7E4E3F;  /* deep rose-brown for the password button */
   --ink: #4B3A2F;     /* espresso brown (was grey #4A4440) */
   --serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
   --caps: 'Cormorant SC', 'Cormorant Garamond', Georgia, serif;
@@ -23,8 +21,8 @@ body {
   margin: 0;
   color: var(--ink);
   font: italic 400 20px/1.5 var(--serif);
-  /* warm clay linen behind the phone-width column on larger screens */
-  background-color: var(--clay);
+  /* sage linen behind the phone-width column on larger screens */
+  background-color: var(--sage);
   background-image:
     repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 1px, transparent 1px 3px),
     repeating-linear-gradient(90deg, rgba(0,0,0,.04) 0 1px, transparent 1px 3px);
@@ -44,7 +42,7 @@ fieldset { border: 0; min-width: 0; }
     repeating-linear-gradient(0deg, rgba(150, 110, 60, .035) 0 1px, transparent 1px 3px),
     repeating-linear-gradient(90deg, rgba(150, 110, 60, .025) 0 1px, transparent 1px 4px);
   overflow: hidden;
-  box-shadow: 0 0 60px rgba(90, 50, 30, .3);
+  box-shadow: 0 0 60px rgba(40, 50, 30, .35);
 }
 
 .label {
@@ -563,11 +561,10 @@ html.gated, html.gated body { overflow: hidden; }
   position: fixed; inset: 0; z-index: 100; overflow-y: auto;
   display: grid; place-items: center;
   padding: max(24px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
-  background-color: var(--clay);
+  background-color: var(--sage);
   background-image:
-    radial-gradient(ellipse 70% 55% at 50% 45%, rgba(255, 236, 214, .38), transparent 70%),
-    repeating-linear-gradient(0deg, rgba(255, 244, 230, .07) 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(90deg, rgba(90, 50, 30, .05) 0 1px, transparent 1px 3px);
+    repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.04) 0 1px, transparent 1px 3px);
   transition: opacity .6s ease;
 }
 .gate.leaving { opacity: 0; pointer-events: none; }
@@ -590,8 +587,6 @@ html.gated, html.gated body { overflow: hidden; }
   background: #FCF5EA; border: 1px solid var(--gold); border-radius: 6px;
 }
 .gate-form .btn { width: 100%; }
-.gate-form .btn-primary { background: var(--clay-deep); border-color: var(--clay-deep); box-shadow: inset 0 0 0 3px var(--clay-deep), inset 0 0 0 4px rgba(255,236,214,.5); }
-.gate-form .btn-primary:hover, .gate-form .btn-primary:active { background: #6A3F33; }
 .gate-form .error { text-align: center; }
 .footer-switch { margin-top: 14px; font-size: 16px; }
 .footer-switch a { text-decoration-color: var(--gold); text-underline-offset: 4px; }
