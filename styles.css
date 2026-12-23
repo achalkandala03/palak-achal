@@ -1,14 +1,14 @@
 :root {
   --sage: #8A9A7B;
   --sage-deep: #56664A;
-  --cream: #F4EEE8;
-  --blush: #EAD9CF;
+  --cream: #F8EFE2;   /* warm ivory (was a cool #F4EEE8) */
+  --blush: #EFDCC8;   /* sand with a hint of rose (was #EAD9CF) */
   --rose: #C48A8A;
   --wisteria: #8C6E9B;
   --gold: #B8955A;
   --gold-deep: #7A5F30;   /* gold dark enough for small text on cream/blush */
   --sea: #6F9A91;
-  --ink: #4A4440;
+  --ink: #4B3A2F;     /* espresso brown (was grey #4A4440) */
   --serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
   --caps: 'Cormorant SC', 'Cormorant Garamond', Georgia, serif;
   --col: 430px;
@@ -38,6 +38,9 @@ fieldset { border: 0; min-width: 0; }
   max-width: var(--col);
   margin: 0 auto;
   background: var(--cream);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(150, 110, 60, .035) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(150, 110, 60, .025) 0 1px, transparent 1px 4px);
   overflow: hidden;
   box-shadow: 0 0 60px rgba(40, 50, 30, .35);
 }
@@ -97,7 +100,7 @@ h2 {
   transform: translateX(-50%);
   min-width: 88px; min-height: 44px; padding: 6px 14px 20px;
   display: grid; place-items: start center;
-  border-radius: 22px; background: rgba(244, 238, 232, .88);
+  border-radius: 22px; background: rgba(248, 239, 226, .88);
   font: 600 12px/1.4 var(--caps); letter-spacing: .24em; text-transform: uppercase; text-decoration: none;
   opacity: 0; transition: opacity .6s ease 3.9s;
 }
@@ -209,7 +212,12 @@ h2 {
 
 /* ---------- Sections ---------- */
 .section { padding: 64px 28px; text-align: center; }
-.panel { background: var(--blush); }
+.panel {
+  background: var(--blush);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(150, 110, 60, .04) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(150, 110, 60, .03) 0 1px, transparent 1px 4px);
+}
 /* florals, dividers and figures are photographed on white paper; multiply drops the white out */
 .floral, .divider, .dress { mix-blend-mode: multiply; }
 .floral { width: 78%; margin: 0 auto 26px; }
@@ -230,7 +238,7 @@ h2 {
 .story li:last-child { padding-bottom: 0; }
 .story li::before {
   content: ''; position: absolute; left: -32px; top: 4px; width: 13px; height: 13px; border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff, #F3EBE2 55%, #CDBFB1); box-shadow: 0 1px 3px rgba(74,68,64,.35);
+  background: radial-gradient(circle at 35% 30%, #fff, #F6EBDD 55%, #D4BFA6); box-shadow: 0 1px 3px rgba(96,66,40,.35);
 }
 .story .when { font: 600 13px/1.3 var(--caps); letter-spacing: .2em; text-transform: uppercase; color: var(--gold-deep); }
 .story .what { margin-top: 4px; font-size: 20px; line-height: 1.4; text-wrap: pretty; }
@@ -242,7 +250,7 @@ h2 {
    Only the flower band is grabbable; the middle (the numbers) still scrolls the page on phones. */
 .clock-ring {
   position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%;
-  box-shadow: 0 16px 36px rgba(74, 68, 64, .16);
+  box-shadow: 0 16px 36px rgba(96, 66, 40, .16);
   touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
   will-change: transform;
 }
@@ -261,6 +269,26 @@ h2 {
 .clock-units i { margin-top: 1cqw; font: 600 2.1cqw/1 var(--caps); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--gold-deep); }
 .today { font: 300 40px/1.1 var(--serif); font-style: italic; margin-top: 8px; }
 
+/* scratch to reveal: the couple's photo inside an embroidered arch, under a linen coat guests scratch away */
+.scratch { margin-top: 64px; }
+.scratch-title { margin: 4px 0 18px; font: 400 italic 38px/1.1 var(--serif); }
+.scratch-card { position: relative; width: min(300px, 76vw); aspect-ratio: 600 / 983; margin: 0 auto; }
+/* the window measured from art/scratch-arch.webp (art/generated/scratch-arch.png); its top is a half circle */
+.scratch-window {
+  position: absolute; left: 16.9%; width: 65.5%; top: 10%; height: 80.4%;
+  border-radius: 50% 50% 0 0 / 25% 25% 0 0; overflow: hidden; background: #EBDCC6;
+}
+.scratch-photo { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; user-select: none; -webkit-user-select: none; }
+.scratch-coat {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  touch-action: none; cursor: grab; transition: opacity .9s ease;
+}
+.scratch-coat:focus-visible { outline: 2px solid var(--wisteria); outline-offset: -4px; }
+.scratch.revealed .scratch-coat { opacity: 0; pointer-events: none; }
+.scratch-frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; filter: drop-shadow(0 14px 26px rgba(74, 52, 30, .16)); }
+.scratch-names { margin-top: 18px; font: 300 32px/1.1 var(--serif); }
+.scratch-names .amp { color: var(--gold); font-style: italic; }
+
 /* invitation */
 .invite-hosts { font-size: 24px; line-height: 1.3; margin-bottom: 14px; text-wrap: balance; }
 .invite-names { font-size: 50px; margin-top: 8px; }
@@ -271,7 +299,10 @@ h2 {
 .glance a {
   display: flex; flex-direction: column; align-items: center; gap: 4px;
   min-height: 132px; padding: 16px 6px 14px;
-  background: var(--cream); border: 1px solid var(--gold); border-radius: 60px 60px 6px 6px;
+  background: var(--cream);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(150, 110, 60, .035) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(150, 110, 60, .025) 0 1px, transparent 1px 4px); border: 1px solid var(--gold); border-radius: 60px 60px 6px 6px;
   text-decoration: none; outline-offset: 2px;
   box-shadow: inset 0 0 0 4px var(--cream), inset 0 0 0 5px rgba(184,149,90,.45);
 }
@@ -312,8 +343,8 @@ h2 {
 .timeline img, .timeline .t-icon { width: 64px; height: 64px; flex: none; }
 .timeline .pearl {
   position: absolute; left: 4px; top: -9px; width: 19px; height: 19px; border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff, #F3EBE2 55%, #CDBFB1);
-  box-shadow: 0 1px 4px rgba(74,68,64,.4); will-change: transform; z-index: 1;
+  background: radial-gradient(circle at 35% 30%, #fff, #F6EBDD 55%, #D4BFA6);
+  box-shadow: 0 1px 4px rgba(96,66,40,.4); will-change: transform; z-index: 1;
 }
 
 .dress { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 28px; text-align: left; }
@@ -332,16 +363,16 @@ h2 {
   font: 600 14px/1.2 var(--caps); letter-spacing: .18em; text-transform: uppercase; text-decoration: none;
   cursor: pointer; transition: background .2s, color .2s;
 }
-.btn:hover { background: #FBF8F3; }
+.btn:hover { background: #FCF5EA; }
 .btn:active { background: var(--blush); }
-.btn[disabled] { cursor: not-allowed; color: #6B635D; border-style: dashed; background: transparent; box-shadow: none; }
+.btn[disabled] { cursor: not-allowed; color: #76604E; border-style: dashed; background: transparent; box-shadow: none; }
 .btn-primary { width: 100%; background: var(--sage-deep); border-color: var(--sage-deep); color: #fff; box-shadow: inset 0 0 0 3px var(--sage-deep), inset 0 0 0 4px rgba(255,255,255,.45); }
 .btn-primary:hover, .btn-primary:active { background: #485740; }
 .cal { position: relative; }
 .cal-menu {
   position: absolute; z-index: 5; left: 50%; top: calc(100% + 6px); transform: translateX(-50%);
   width: 220px; padding: 6px; background: var(--cream); border: 1px solid var(--gold); border-radius: 4px;
-  box-shadow: 0 8px 24px rgba(74,68,64,.2);
+  box-shadow: 0 8px 24px rgba(96,66,40,.2);
 }
 .cal-menu a { display: flex; align-items: center; justify-content: center; min-height: 44px; font: 500 19px/1.2 var(--serif); font-style: normal; text-decoration: none; border-radius: 3px; }
 .cal-menu a:hover { background: var(--blush); }
@@ -359,7 +390,7 @@ h2 {
 .choice legend small { display: block; font: 600 12px/1.4 var(--caps); letter-spacing: .18em; text-transform: uppercase; color: var(--gold-deep); }
 .field input {
   width: 100%; min-height: 50px; padding: 10px 14px;
-  border: 1px solid #A08A66; border-radius: 4px; background: #FBF8F3; color: var(--ink);
+  border: 1px solid #A08A66; border-radius: 4px; background: #FCF5EA; color: var(--ink);
   font: 400 20px/1.3 var(--serif); font-style: normal;
 }
 .field input:focus { outline: 2px solid var(--wisteria); outline-offset: 1px; }
@@ -369,7 +400,7 @@ h2 {
 .pills input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
 .pills span {
   display: flex; align-items: center; justify-content: center; min-height: 48px;
-  border: 1px solid #A08A66; border-radius: 26px; background: #FBF8F3;
+  border: 1px solid #A08A66; border-radius: 26px; background: #FCF5EA;
   font: 600 14px/1 var(--caps); letter-spacing: .2em; text-transform: uppercase; transition: background .2s, color .2s;
 }
 .pills input:checked + span { background: var(--sage-deep); border-color: var(--sage-deep); color: #fff; }
@@ -419,7 +450,7 @@ h2 {
   width: min(100%, var(--col)); transform: translate(-50%, -110%);
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: max(10px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left));
-  background: rgba(244, 238, 232, .94);
+  background: rgba(248, 239, 226, .94);
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   border-bottom: 1px solid rgba(184, 149, 90, .35);
   transition: transform .6s ease;
@@ -457,9 +488,9 @@ html.opened .topnav { transform: translate(-50%, 0); }
 .sub-addr { font-size: 18px; }
 
 .sub-card {
-  background: #FBF8F4; border: 1px solid rgba(184,149,90,.35);
+  background: #FCF5EA; border: 1px solid rgba(184,149,90,.35);
   border-radius: 6px 6px 40px 6px; padding: 8px 22px 22px;
-  box-shadow: 0 10px 40px rgba(74, 68, 64, .08);
+  box-shadow: 0 10px 40px rgba(96, 66, 40, .08);
   font-style: normal; font-size: 19px; line-height: 1.5;
 }
 .sub-card .block { padding: 26px 0; }
@@ -539,7 +570,10 @@ html.gated, html.gated body { overflow: hidden; }
 .gate.leaving { opacity: 0; pointer-events: none; }
 .gate-card {
   width: 100%; max-width: 400px; padding: 34px 28px 30px; text-align: center;
-  background: var(--cream); border: 1px solid var(--gold); border-radius: 160px 160px 8px 8px;
+  background: var(--cream);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(150, 110, 60, .035) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(150, 110, 60, .025) 0 1px, transparent 1px 4px); border: 1px solid var(--gold); border-radius: 160px 160px 8px 8px;
   box-shadow: inset 0 0 0 6px var(--cream), inset 0 0 0 7px rgba(184,149,90,.45), 0 20px 60px rgba(40,50,30,.35);
 }
 .gate-floral { width: 70%; margin: 18px auto 16px; mix-blend-mode: multiply; }
@@ -550,7 +584,7 @@ html.gated, html.gated body { overflow: hidden; }
 .gate-form input {
   width: 100%; min-height: 50px; padding: 10px 14px;
   font: 400 20px/1.2 var(--serif); font-style: normal; letter-spacing: .06em; color: var(--ink);
-  background: #FBF8F4; border: 1px solid var(--gold); border-radius: 6px;
+  background: #FCF5EA; border: 1px solid var(--gold); border-radius: 6px;
 }
 .gate-form .btn { width: 100%; }
 .gate-form .error { text-align: center; }
@@ -639,7 +673,7 @@ body { font-style: normal; font-size: 19px; line-height: 1.6; }
 p { text-wrap: pretty; }
 .label { font: 600 13px/1.5 var(--caps); letter-spacing: .26em; }
 .welcome-note, .invite-hosts, .venue-line, .schedule .place, .deadline, .lede, .eyebrow { font-style: italic; }
-.note { font-size: 17px; color: #5E5752; }
+.note { font-size: 17px; color: #6A5444; }
 .day-media { margin: 0; }
 
 /* invitation block (hosts, names, dates, welcome line, countdown) */
@@ -689,7 +723,7 @@ p { text-wrap: pretty; }
   .day:nth-of-type(even) .day-media { padding: 80px max(48px, calc(50vw - 660px)) 80px 40px; }
   .day .scene {
     width: 100%; margin: 0; border: 1px solid rgba(184, 149, 90, .5);
-    border-radius: 4px; box-shadow: 0 24px 60px rgba(74, 68, 64, .16);
+    border-radius: 4px; box-shadow: 0 24px 60px rgba(96, 66, 40, .16);
   }
   .day-body { padding: 104px 64px; max-width: 620px; align-self: center; }
   .day:nth-of-type(even) .day-body { justify-self: end; }
@@ -740,9 +774,9 @@ p { text-wrap: pretty; }
     padding-top: 112px; padding-bottom: 112px;
   }
   .intro-card {
-    padding: 72px 56px 60px; background: #FBF8F4;
+    padding: 72px 56px 60px; background: #FCF5EA;
     border: 1px solid var(--gold); border-radius: 280px 280px 10px 10px;
-    box-shadow: inset 0 0 0 8px #FBF8F4, inset 0 0 0 9px rgba(184, 149, 90, .45), 0 24px 60px rgba(74, 68, 64, .10);
+    box-shadow: inset 0 0 0 8px #FCF5EA, inset 0 0 0 9px rgba(184, 149, 90, .45), 0 24px 60px rgba(96, 66, 40, .10);
   }
   .intro .floral { width: 300px; margin-bottom: 28px; }
   .invite-names { font-size: 80px; }
@@ -750,6 +784,9 @@ p { text-wrap: pretty; }
   .welcome-note { font-size: 30px; max-width: 520px; }
   .countdown { margin-top: 0; }
   .today { font-size: 52px; }
+  .scratch { grid-column: 1 / -1; margin-top: 112px; }
+  .scratch-card { width: 340px; }
+  .scratch-title { font-size: 48px; }
 }
 
 /* "Weekend at a glance" on phones: three narrow cards, so the gold date line is tighter and never spills */
@@ -775,7 +812,7 @@ p { text-wrap: pretty; }
 .ribbon .stop { position: relative; display: flex; flex-direction: column; text-decoration: none; }
 .ribbon .r-pearl {
   position: absolute; left: -38px; top: 2px; width: 19px; height: 19px; border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff, #F3EBE2 55%, #CDBFB1); box-shadow: 0 1px 4px rgba(74,68,64,.35);
+  background: radial-gradient(circle at 35% 30%, #fff, #F6EBDD 55%, #D4BFA6); box-shadow: 0 1px 4px rgba(96,66,40,.35);
 }
 .ribbon .r-date { font: 600 12px/1.4 var(--caps); letter-spacing: .2em; text-transform: uppercase; color: var(--gold-deep); }
 .ribbon .r-when { font-size: 17px; margin-top: 2px; }

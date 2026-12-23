@@ -333,6 +333,19 @@
   tick();
   if (!fakeNow) setInterval(tick, 1000);
 
+  // ---------- haptics (a light tap under the finger) ----------
+  // Android buzzes through navigator.vibrate. iPhones have no vibrate API; Safari 18+ gives a tick when a
+  // switch-style checkbox is toggled, which only works while the guest's finger is on the screen.
+  const haptic = (() => {
+    if (navigator.vibrate) return (ms) => navigator.vibrate(ms);
+    const label = document.createElement('label');
+    label.setAttribute('aria-hidden', 'true');
+    label.style.cssText = 'position:fixed;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;left:-9px;top:0';
+    label.innerHTML = '<input type="checkbox" switch tabindex="-1">';
+    document.body.append(label);
+    return (ms, fingerDown) => { if (fingerDown) label.click(); };
+  })();
+
   // ---------- the flower ring spins like a fidget spinner ----------
   // Drag it round, or flick it: it keeps the speed you gave it and slows back down to a gentle drift.
   (() => {
@@ -343,6 +356,21 @@
     const FRICTION = 0.9992;                       // per millisecond: a hard flick spins for about 5 s
     const MAX = 2.6;                               // about 7 turns a second at most
     let angle = 0, vel = DRIFT, drag = null, last = 0, running = false, visible = true;
+    let touched = false, lastNotch = 0;
+
+    // A light click each time a flower passes the top (every 30°), like the bearing of a real spinner.
+    const NOTCH = 30;
+    const tickHaptic = (strength) => { if (touched) haptic(strength, !!drag); }
+    function notches() {
+      const n = Math.floor(angle / NOTCH);
+      if (n !== lastNotch) {
+        const speed = Math.abs(drag ? 0 : vel);
+        const coasting = !drag && Math.abs(vel - DRIFT) > .03; // still spinning from a flick, not the idle drift
+        // fast spins buzz shorter so the clicks stay crisp instead of becoming one long hum
+        if ((drag || coasting) && speed < 1.2) tickHaptic(speed > .4 ? 4 : 7);
+        lastNotch = n;
+      }
+    }
 
     const at = (e) => {
       const r = ring.getBoundingClientRect();
@@ -358,6 +386,7 @@
         vel = DRIFT + (vel - DRIFT) * Math.pow(FRICTION, dt);
       }
       ring.style.transform = `rotate(${angle % 360}deg)`;
+      notches();
       if (visible && !document.hidden && (drag || vel !== 0)) requestAnimationFrame(frame);
       else running = false;
     }
@@ -365,8 +394,10 @@
 
     ring.addEventListener('pointerdown', (e) => {
       if (e.button > 0) return;
-      ring.setPointerCapture(e.pointerId);
+      try { ring.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ }
       drag = { a: at(e), moves: [] };
+      touched = true;
+      lastNotch = Math.floor(angle / NOTCH);
       clock.classList.add('spinning');
       start();
     });
@@ -376,6 +407,7 @@
       drag.a = a;
       angle += d;
       drag.moves.push([e.timeStamp, d]);
+      notches(); // ticks follow the finger straight away, not on the next frame
       while (drag.moves.length && e.timeStamp - drag.moves[0][0] > 90) drag.moves.shift();
     });
     const release = (e) => {
@@ -384,6 +416,7 @@
       const span = m.length > 1 ? Math.max(e.timeStamp - m[0][0], 16) : 0;
       if (span) vel = Math.max(-MAX, Math.min(MAX, m.reduce((s, [, d]) => s + d, 0) / span));
       else vel = DRIFT; // a tap without a flick just lets go
+      if (Math.abs(vel) > .3) tickHaptic(12); // a firmer pulse as it's flicked away
       drag = null;
       clock.classList.remove('spinning');
       start();
@@ -397,6 +430,89 @@
     }
     document.addEventListener('visibilitychange', () => { if (!document.hidden) start(); });
     start();
+  })();
+
+  // ---------- scratch to reveal: a linen coat over the couple's photo ----------
+  (() => {
+    const box = $('#scratch');
+    const canvas = $('.scratch-coat', box);
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let w = 0, h = 0, dpr = 1, done = false, down = false, lastPt = null, strokes = 0, travelled = 0;
+
+    function paint() {
+      const r = canvas.getBoundingClientRect();
+      if (!r.width) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = r.width; h = r.height;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalCompositeOperation = 'source-over';
+      // warm linen with a soft sheen and a fine woven texture
+      const g = ctx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, '#F3E7D6'); g.addColorStop(.5, '#EBDCC6'); g.addColorStop(1, '#F1E3CF');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+      // flecks of slub in the weave, like real linen (fixed seed, so it looks the same every visit)
+      let seed = 7;
+      const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      ctx.fillStyle = '#8A6A3E';
+      for (let i = 0; i < w * h / 9; i++) {
+        ctx.globalAlpha = .025 + rnd() * .05;
+        ctx.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 3, 1);
+      }
+      ctx.globalAlpha = 1;
+      // gold wording in the middle
+      ctx.fillStyle = '#8A6A33'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = `italic 400 ${Math.round(w * .11)}px "Cormorant Garamond", Georgia, serif`;
+      ctx.fillText('Scratch', w / 2, h * .5 - w * .07);
+      ctx.fillText('here', w / 2, h * .5 + w * .07);
+      ctx.font = `600 ${Math.round(w * .045)}px "Cormorant SC", Georgia, serif`;
+      ctx.fillText('✦  ✦  ✦', w / 2, h * .5 + w * .2);
+    }
+    function scratchTo(x, y) {
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(34, w * .17);
+      ctx.beginPath();
+      ctx.moveTo(lastPt ? lastPt[0] : x, lastPt ? lastPt[1] : y);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+      if (lastPt) travelled += Math.hypot(x - lastPt[0], y - lastPt[1]);
+      if (travelled > 26) { haptic(3, true); travelled = 0; } // a soft grain under the finger
+      lastPt = [x, y];
+      if (++strokes % 12 === 0) checkCleared();
+    }
+    function checkCleared() {
+      const step = 8 * dpr, data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      let clear = 0, all = 0;
+      for (let y = 0; y < canvas.height; y += step) for (let x = 0; x < canvas.width; x += step) {
+        all++; if (data[(Math.floor(y) * canvas.width + Math.floor(x)) * 4 + 3] < 40) clear++;
+      }
+      if (clear / all > .5) reveal();
+    }
+    function reveal() {
+      if (done) return;
+      done = true;
+      box.classList.add('revealed');
+      haptic(20, down);
+      canvas.setAttribute('aria-hidden', 'true');
+      canvas.tabIndex = -1;
+    }
+    const pt = (e) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    canvas.addEventListener('pointerdown', (e) => {
+      if (done || e.button > 0) return;
+      try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ }
+      down = true; lastPt = null; scratchTo(...pt(e));
+    });
+    canvas.addEventListener('pointermove', (e) => { if (down && !done) scratchTo(...pt(e)); });
+    const up = () => { if (down && !done) checkCleared(); down = false; lastPt = null; };
+    canvas.addEventListener('pointerup', up);
+    canvas.addEventListener('pointercancel', up);
+    canvas.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); reveal(); } });
+
+    paint();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!done && !strokes) paint(); });
+    // the card can change size (phone turned, window resized): repaint only while it is untouched
+    if ('ResizeObserver' in window) new ResizeObserver(() => { if (!done && !strokes) paint(); }).observe(canvas);
   })();
 
   // ---------- scroll effects ----------

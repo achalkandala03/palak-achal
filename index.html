@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Cormorant+SC:wght@500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="art/door-left.webp">
   <link rel="preload" as="image" href="art/door-right.webp">
-  <link rel="stylesheet" href="styles.css?v=49">
+  <link rel="stylesheet" href="styles.css?v=52">
   <script>document.documentElement.classList.add('js', 'locked');</script>
 </head>
 <body>
@@ -82,6 +82,20 @@
     </div>
     <p class="clock-hint reveal" aria-hidden="true">Give the flowers a spin</p>
     <p class="today reveal" id="cd-today" hidden>Today’s the day</p>
+    </div>
+
+    <div class="scratch reveal" id="scratch">
+      <p class="label">A little surprise</p>
+      <p class="scratch-title">Scratch to reveal</p>
+      <div class="scratch-card">
+        <div class="scratch-window">
+          <img class="scratch-photo" src="art/couple.webp?v=1" width="560" height="1131"
+            alt="Palak and Achal laughing together under the Manhattan Bridge in Brooklyn" draggable="false">
+          <canvas class="scratch-coat" tabindex="0" role="button" aria-label="Scratch to reveal a photo. Press Enter to reveal it."></canvas>
+        </div>
+        <img class="scratch-frame" src="art/scratch-arch.webp?v=2" width="600" height="983" alt="" draggable="false">
+      </div>
+      <p class="scratch-names">Palak <span class="amp">&amp;</span> Achal</p>
     </div>
   </section>
 
@@ -191,6 +205,6 @@
 
 </main>
 <script src="event-data.js?v=34"></script>
-<script src="gate.js?v=4" data-then="app.js?v=35"></script>
+<script src="gate.js?v=4" data-then="app.js?v=36"></script>
 </body>
 </html>
