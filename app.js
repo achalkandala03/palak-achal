@@ -319,17 +319,85 @@
     const diff = target - now();
     if (diff <= 0) {
       $('#medallions').hidden = true;
+      $('.clock-hint').hidden = true;
       $('#cd-today').hidden = false;
-      $('#countdown .label').hidden = true;
       return;
     }
-    const mins = Math.floor(diff / 60000);
-    $('#cd-days').textContent = Math.floor(mins / 1440);
-    $('#cd-hours').textContent = Math.floor((mins % 1440) / 60);
-    $('#cd-mins').textContent = mins % 60;
+    const secs = Math.floor(diff / 1000);
+    const two = (n) => String(n).padStart(2, '0');
+    $('#cd-days').textContent = Math.floor(secs / 86400);
+    $('#cd-hours').textContent = two(Math.floor((secs % 86400) / 3600));
+    $('#cd-mins').textContent = two(Math.floor((secs % 3600) / 60));
+    $('#cd-secs').textContent = two(secs % 60);
   }
   tick();
-  if (!fakeNow) setInterval(tick, 15000);
+  if (!fakeNow) setInterval(tick, 1000);
+
+  // ---------- the flower ring spins like a fidget spinner ----------
+  // Drag it round, or flick it: it keeps the speed you gave it and slows back down to a gentle drift.
+  (() => {
+    const clock = $('#medallions');
+    const ring = $('.clock-ring', clock);
+    if (!ring) return;
+    const DRIFT = reduceMotion ? 0 : 360 / 90000; // one turn every 90 s, in degrees per millisecond
+    const FRICTION = 0.9992;                       // per millisecond: a hard flick spins for about 5 s
+    const MAX = 2.6;                               // about 7 turns a second at most
+    let angle = 0, vel = DRIFT, drag = null, last = 0, running = false, visible = true;
+
+    const at = (e) => {
+      const r = ring.getBoundingClientRect();
+      return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI;
+    };
+    const wrap = (d) => ((d + 540) % 360) - 180;
+
+    function frame(t) {
+      const dt = Math.min(t - (last || t), 50);
+      last = t;
+      if (!drag) {
+        angle += vel * dt;
+        vel = DRIFT + (vel - DRIFT) * Math.pow(FRICTION, dt);
+      }
+      ring.style.transform = `rotate(${angle % 360}deg)`;
+      if (visible && !document.hidden && (drag || vel !== 0)) requestAnimationFrame(frame);
+      else running = false;
+    }
+    function start() { if (!running) { running = true; last = 0; requestAnimationFrame(frame); } }
+
+    ring.addEventListener('pointerdown', (e) => {
+      if (e.button > 0) return;
+      ring.setPointerCapture(e.pointerId);
+      drag = { a: at(e), moves: [] };
+      clock.classList.add('spinning');
+      start();
+    });
+    ring.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const a = at(e), d = wrap(a - drag.a);
+      drag.a = a;
+      angle += d;
+      drag.moves.push([e.timeStamp, d]);
+      while (drag.moves.length && e.timeStamp - drag.moves[0][0] > 90) drag.moves.shift();
+    });
+    const release = (e) => {
+      if (!drag) return;
+      const m = drag.moves.filter(([t]) => e.timeStamp - t < 90);
+      const span = m.length > 1 ? Math.max(e.timeStamp - m[0][0], 16) : 0;
+      if (span) vel = Math.max(-MAX, Math.min(MAX, m.reduce((s, [, d]) => s + d, 0) / span));
+      else vel = DRIFT; // a tap without a flick just lets go
+      drag = null;
+      clock.classList.remove('spinning');
+      start();
+    };
+    ring.addEventListener('pointerup', release);
+    ring.addEventListener('pointercancel', release);
+
+    // only animate while the countdown is on screen
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) start(); }).observe(clock);
+    }
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) start(); });
+    start();
+  })();
 
   // ---------- scroll effects ----------
   if ('IntersectionObserver' in window) {

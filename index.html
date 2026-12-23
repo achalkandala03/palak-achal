@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Cormorant+SC:wght@500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="art/door-left.webp">
   <link rel="preload" as="image" href="art/door-right.webp">
-  <link rel="stylesheet" href="styles.css?v=44">
+  <link rel="stylesheet" href="styles.css?v=49">
   <script>document.documentElement.classList.add('js', 'locked');</script>
 </head>
 <body>
@@ -67,12 +67,20 @@
     <p class="welcome-note reveal" id="welcome" data-bind="welcome">We can’t wait to celebrate with the people we love most.</p>
     </div>
     <div class="countdown" id="countdown">
-      <p class="label reveal">Counting down to the ceremony</p>
-    <div class="medallions reveal" id="medallions" role="timer" aria-live="off">
-      <div class="medallion"><img data-art="medallion" src="art/medallion.webp" width="140" height="140" alt=""><span class="num" id="cd-days">–</span><span class="unit">Days</span></div>
-      <div class="medallion"><img data-art="medallion" src="art/medallion.webp" width="140" height="140" alt=""><span class="num" id="cd-hours">–</span><span class="unit">Hours</span></div>
-      <div class="medallion"><img data-art="medallion" src="art/medallion.webp" width="140" height="140" alt=""><span class="num" id="cd-mins">–</span><span class="unit">Minutes</span></div>
+    <div class="clock reveal" id="medallions" role="timer" aria-label="Countdown to the ceremony">
+      <img class="clock-ring" src="art/clock-ring.webp?v=1" width="900" height="900" alt="" draggable="false">
+      <div class="clock-face">
+        <p class="clock-eyebrow">Until we tie the knot</p>
+        <p class="clock-title">Countdown</p>
+        <div class="clock-units">
+          <span><b id="cd-days">–</b><i>Days</i></span>
+          <span><b id="cd-hours">–</b><i>Hours</i></span>
+          <span><b id="cd-mins">–</b><i>Minutes</i></span>
+          <span><b id="cd-secs">–</b><i>Seconds</i></span>
+        </div>
+      </div>
     </div>
+    <p class="clock-hint reveal" aria-hidden="true">Give the flowers a spin</p>
     <p class="today reveal" id="cd-today" hidden>Today’s the day</p>
     </div>
   </section>
@@ -183,6 +191,6 @@
 
 </main>
 <script src="event-data.js?v=34"></script>
-<script src="gate.js?v=4" data-then="app.js?v=33"></script>
+<script src="gate.js?v=4" data-then="app.js?v=35"></script>
 </body>
 </html>
