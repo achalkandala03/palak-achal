@@ -404,6 +404,31 @@ h2 {
   font: 600 14px/1 var(--caps); letter-spacing: .2em; text-transform: uppercase; transition: background .2s, color .2s;
 }
 .pills input:checked + span { background: var(--sage-deep); border-color: var(--sage-deep); color: #fff; }
+/* RSVP name search: suggestions from the guest list drop down under the name box */
+.name-search { position: relative; }
+.matches {
+  position: absolute; left: 0; right: 0; z-index: 5; margin: 4px 0 0; padding: 6px; list-style: none;
+  background: #FCF5EA; border: 1px solid var(--gold); border-radius: 6px;
+  box-shadow: 0 14px 30px rgba(96, 66, 40, .16);
+}
+.matches li {
+  padding: 11px 14px; border-radius: 4px; cursor: pointer;
+  font: 400 21px/1.3 var(--serif); font-style: normal;
+}
+.matches li + li { border-top: 1px solid rgba(184, 149, 90, .25); }
+.matches li[aria-selected="true"], .matches li:hover { background: var(--blush); }
+#name-hint { transition: color .2s; }
+#fs-party[hidden] { display: none; }
+.found { margin: 6px 0 24px; padding: 14px 18px; border-left: 2px solid var(--gold); font-size: 20px; line-height: 1.4; }
+.found:focus { outline: none; }
+.field-title { font: 500 21px/1.3 var(--serif); }
+.field-title + .hint { margin: 2px 0 12px; }
+.person { display: flex; gap: 8px; margin-bottom: 10px; }
+.person input { flex: 1; min-width: 0; }
+.remove-person { flex: none; width: 50px; min-height: 50px; padding: 0; border: 1px solid #A08A66; border-radius: 4px; background: none; color: var(--ink); font: 400 26px/1 var(--serif); cursor: pointer; }
+.add-person { min-height: 44px; padding: 0; border: 0; background: none; color: var(--gold-deep); font: 600 13px/1.4 var(--caps); letter-spacing: .16em; text-transform: uppercase; cursor: pointer; }
+.remove-person:focus-visible, .add-person:focus-visible { outline: 2px solid var(--wisteria); outline-offset: 2px; }
+.person [hidden], .add-person[hidden] { display: none; }
 .pills input:focus-visible + span { outline: 2px solid var(--wisteria); outline-offset: 3px; }
 .hint { margin-top: 8px; font-size: 17px; }
 .error { margin-top: 8px; font: 500 17px/1.3 var(--serif); font-style: normal; color: #8E352F; }

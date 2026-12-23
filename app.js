@@ -568,14 +568,167 @@
   }
 
   const val = (name) => { const el = form.elements[name]; return el ? String(el.value || '').trim() : ''; };
-  const plusBlock = $('#plus-one-block');
-  const plusName = $('#plus-one-name');
-  function syncPlusOne() {
-    const allNo = W.days.every((d) => val(d.id) === 'No');
-    plusBlock.hidden = allNo; // declining every day skips the plus-one questions
-    plusName.hidden = allNo || val('plusOne') !== 'Yes';
+  const declinedAll = () => W.days.every((d) => val(d.id) === 'No');
+  const familyList = $('#family-list');
+  const familyAdd = $('#family-add');
+  let invited = null; // what the guest list allows this name: { name, allow, maxGuests }
+  const familyInputs = () => $$('input', familyList);
+  const familyNames = () => familyInputs().map((el) => el.value.trim()).filter(Boolean);
+
+  function numberFamily() {
+    const rows = familyInputs();
+    rows.forEach((el, i) => {
+      el.setAttribute('aria-label', `Family member ${i + 1}, full name`);
+      el.placeholder = `Full name ${i + 1}`;
+      const remove = el.nextElementSibling;
+      remove.hidden = rows.length === 1;
+      remove.setAttribute('aria-label', `Remove family member ${i + 1}`);
+    });
+    familyAdd.hidden = rows.length >= (invited ? invited.maxGuests : 1);
   }
-  form.addEventListener('change', syncPlusOne);
+  function addFamily(focus) {
+    const row = document.createElement('div');
+    row.className = 'person';
+    row.innerHTML = '<input type="text" maxlength="80" autocomplete="off"><button type="button" class="remove-person">×</button>';
+    familyList.append(row);
+    numberFamily();
+    if (focus) row.firstElementChild.focus();
+  }
+  familyAdd.addEventListener('click', () => addFamily(true));
+  familyList.addEventListener('click', (e) => {
+    const btn = e.target.closest('.remove-person');
+    if (!btn) return;
+    btn.parentElement.remove();
+    numberFamily();
+    familyInputs().pop().focus();
+  });
+  addFamily(false);
+
+  function syncParty() {
+    $('#plus-one-name').hidden = val('party') !== 'Plus-one';
+    $('#family-block').hidden = val('party') !== 'Family';
+  }
+  form.addEventListener('change', syncParty);
+  syncParty();
+
+  // ----- step 1: the guest searches the guest list as they type, picks their name, and sees only the
+  // choices their invitation allows. The Sheet does the searching, so the list itself never ships with the page.
+  const rest = $('#rsvp-rest');
+  const nameBox = form.elements.name;
+  const list = $('#name-matches');
+  const nameHint = $('#name-hint');
+  const nameErr = $('#e-name');
+  const HINT = nameHint.textContent;
+  const firstName = (n) => n.split(/\s+/)[0];
+  function showInvite(g) {
+    invited = g;
+    const choices = { Alone: [], 'Plus-one': ['Just me', 'Plus-one'], Family: ['Just me', 'Family'] }[g.allow];
+    $('#fs-party').hidden = !choices.length;
+    $('#party-pills').innerHTML = choices.map((c) =>
+      `<label><input type="radio" name="party" value="${c}"><span>${c === 'Family' ? 'With family' : c}</span></label>`).join('');
+    const more = g.maxGuests === 1 ? '1 more person' : `up to ${g.maxGuests} more people`;
+    $('#found-note').textContent = g.allow === 'Family' ? `Welcome, ${firstName(g.name)}! Your invitation includes your family (${more}).`
+      : g.allow === 'Plus-one' ? `Welcome, ${firstName(g.name)}! Your invitation includes a plus-one.`
+      : `Welcome, ${firstName(g.name)}! We’ve found your invitation.`;
+    $('#family-hint').textContent = `Add everyone except yourself, children included (${more}). They join you on every day you’re attending.`;
+    while (familyInputs().length > g.maxGuests && familyInputs().length > 1) familyList.lastElementChild.remove();
+    numberFamily();
+    syncParty();
+    rest.hidden = false;
+  }
+  function resetInvite() {
+    if (!invited && rest.hidden) return;
+    invited = null;
+    rest.hidden = true;
+  }
+
+  // the suggestion list (a combobox: arrow keys move, Enter picks, Escape closes)
+  let matches = [], active = -1, seq = 0, timer = 0;
+  const cache = new Map();
+  const qKey = (q) => q.trim().toLowerCase().replace(/\s+/g, ' ');
+  function render() {
+    list.innerHTML = matches.map((g, i) =>
+      `<li role="option" id="nm-${i}" aria-selected="${i === active}">${esc(g.name)}</li>`).join('');
+    const open = matches.length > 0;
+    list.hidden = !open;
+    nameBox.setAttribute('aria-expanded', String(open));
+    if (active >= 0) nameBox.setAttribute('aria-activedescendant', `nm-${active}`);
+    else nameBox.removeAttribute('aria-activedescendant');
+  }
+  function closeList() { matches = []; active = -1; render(); }
+  function choose(g) {
+    nameBox.value = g.name;
+    closeList();
+    nameErr.hidden = true;
+    nameHint.textContent = 'Not you? Type your name again to search.';
+    showInvite(g);
+    $('#found-note').focus();
+  }
+  const notFound = () => 'We can’t find that name on our guest list. Try your first or last name on its own' +
+    (W.contact ? `, or ${W.contact.charAt(0).toLowerCase() + W.contact.slice(1)}` : ', or get in touch with us') + '.';
+  async function search(q) {
+    const key = qKey(q);
+    const mine = ++seq;
+    let found = cache.get(key);
+    if (!found) {
+      if (!W.rsvp.endpoint) found = [{ name: q.trim(), allow: 'Family', maxGuests: 10 }]; // preview mode: every option
+      else {
+        nameHint.textContent = 'Searching the guest list…';
+        try {
+          const res = await fetch(W.rsvp.endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'search', q }) });
+          const out = await res.json();
+          if (!out.ok || !Array.isArray(out.matches)) throw new Error(out.error || 'failed');
+          found = out.matches;
+          cache.set(key, found);
+        } catch (err) {
+          if (mine !== seq) return;
+          closeList();
+          nameHint.textContent = 'Sorry, we couldn’t search the guest list. Please check your connection and keep typing to try again.';
+          return;
+        }
+      }
+    }
+    if (mine !== seq || qKey(nameBox.value) !== key) return; // the guest kept typing: a newer search will answer
+    matches = found; active = found.length === 1 ? 0 : -1;
+    render();
+    nameHint.textContent = found.length ? (found.length === 1 ? '1 match: tap your name to continue.' : `${found.length} matches: tap your name to continue.`) : notFound();
+  }
+  nameBox.addEventListener('input', () => {
+    resetInvite(); // a different name needs a fresh match
+    nameErr.hidden = true;
+    clearTimeout(timer);
+    const q = nameBox.value;
+    if (q.replace(/[^\p{L}\p{N}]/gu, '').length < 2) { seq++; closeList(); nameHint.textContent = HINT; return; }
+    timer = setTimeout(() => search(q), cache.has(qKey(q)) ? 0 : 280);
+  });
+  nameBox.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      if (!matches.length) return;
+      e.preventDefault();
+      active = (active + (e.key === 'ArrowDown' ? 1 : -1) + matches.length) % matches.length;
+      render();
+    } else if (e.key === 'Enter') {
+      e.preventDefault(); // Enter here never submits the form
+      if (matches.length) choose(matches[Math.max(active, 0)]);
+    } else if (e.key === 'Escape' && matches.length) {
+      e.preventDefault();
+      closeList();
+    }
+  });
+  // pointerdown, not click: picks the name before the box loses focus and the list closes
+  list.addEventListener('pointerdown', (e) => {
+    const li = e.target.closest('li');
+    if (!li) return;
+    e.preventDefault();
+    choose(matches[Number(li.id.slice(3))]);
+  });
+  nameBox.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== nameBox) closeList(); }, 150));
+  nameBox.addEventListener('focus', () => { if (!invited && nameBox.value.trim().length >= 2) nameBox.dispatchEvent(new Event('input')); });
+  function findInvite() { // submitting before choosing a name
+    nameErr.textContent = nameBox.value.trim().length < 2 ? 'Please type your name and choose it from the list.' : 'Please choose your name from the list.';
+    nameErr.hidden = false;
+    nameBox.focus();
+  }
 
   function setError(id, show, input) {
     $('#e-' + id).hidden = !show;
@@ -587,10 +740,11 @@
     const flag = (bad, id, focusEl) => { if (setError(id, bad, focusEl && focusEl.matches('input[type=text],input[type=email]') ? focusEl : null) && !first) first = focusEl; };
     flag(val('name').length < 2, 'name', form.elements.name);
     flag(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('email')), 'email', form.elements.email);
+    const allNo = declinedAll(); // a guest who can't come doesn't need to say who they'd bring
+    flag(!allNo && invited.allow !== 'Alone' && !val('party'), 'party', $('input[name="party"]', form));
+    flag(!allNo && val('party') === 'Plus-one' && val('plusOneName').length < 2, 'plusOneName', form.elements.plusOneName);
+    flag(!allNo && val('party') === 'Family' && !familyNames().some((n) => n.length > 1), 'family', familyInputs()[0]);
     W.days.forEach((d) => flag(!val(d.id), d.id, $(`input[name="${d.id}"]`, form)));
-    const allNo = W.days.every((d) => val(d.id) === 'No');
-    flag(!allNo && !val('plusOne'), 'plusOne', $('input[name="plusOne"]', form));
-    flag(!allNo && val('plusOne') === 'Yes' && val('plusOneName').length < 2, 'plusOneName', form.elements.plusOneName);
     if (first) first.focus();
     return !first;
   }
@@ -600,7 +754,7 @@
     const coming = W.days.some((d) => data[d.id] === 'Yes');
     $('#done-lede').textContent = coming ? 'We can’t wait to celebrate with you. Here’s what we have for you:' : 'We’ll miss you. Here’s what we have for you:';
     const rows = W.days.map((d) => [d.rsvpLabel, data[d.id]]);
-    if (coming) rows.push(['Plus-one', data.plusOne === 'Yes' ? data.plusOneName : 'No']);
+    if (coming) rows.push(data.guests.length ? [data.party, data.guests.join(', ')] : ['Coming with you', 'Just me']);
     $('#done-summary').innerHTML = rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
     $('#done-note').textContent = saved
       ? 'Need to change something? Send the form again with the same email and your newest answer will count.'
@@ -615,14 +769,15 @@
     e.preventDefault();
     const formError = $('#e-form');
     formError.hidden = true;
+    if (!invited) return findInvite(); // Enter in the name box looks the name up first
     if (!validate()) return;
-    const allNo = W.days.every((d) => val(d.id) === 'No');
+    const party = declinedAll() || invited.allow === 'Alone' ? 'Just me' : val('party');
     const data = { name: val('name'), email: val('email').toLowerCase(), website: val('website') };
     ALL_DAYS.forEach((d) => { data[d.id] = invite.days.includes(d.id) ? val(d.id) : 'Not invited'; });
     data.day3 = 'Not invited'; // Park Day was cancelled; the sheet keeps its column
     data.invite = invite.code;
-    data.plusOne = allNo ? 'No' : val('plusOne');
-    data.plusOneName = data.plusOne === 'Yes' ? val('plusOneName') : '';
+    data.party = party;
+    data.guests = party === 'Plus-one' ? [val('plusOneName')] : party === 'Family' ? familyNames() : [];
 
     if (!W.rsvp.endpoint) return showDone(data, false);
 
@@ -636,8 +791,9 @@
       if (!out.ok) throw new Error(out.error || 'failed');
       showDone(data, true);
     } catch (err) {
-      formError.textContent = String(err.message) === 'closed'
-        ? 'RSVPs are closed. Please contact us directly.'
+      const why = String(err.message);
+      formError.textContent = why === 'closed' ? 'RSVPs are closed. Please contact us directly.'
+        : why === 'not_found' || why === 'not_allowed' ? 'Your invitation details have changed. Please reload the page and try again.'
         : 'Sorry, we couldn’t send your RSVP. Please check your connection and try again.';
       formError.hidden = false;
     } finally {

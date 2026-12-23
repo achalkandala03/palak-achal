@@ -113,7 +113,7 @@ window.WEDDING = {
   faq: [
     { q: 'When should I RSVP by?', a: 'Please send your RSVP by {deadline}. It only takes a minute, and you can find the form at the bottom of the home page.' },
     { q: 'Can I change my RSVP later?', a: 'Of course. Just send the form again using the same email address, and we’ll go with your newest answers. Changes are welcome until {deadline}.' },
-    { q: 'Can I bring a plus-one?', a: 'The RSVP form asks whether you’re bringing a plus-one and their name. Your plus-one joins you on each day you’re attending.' },
+    { q: 'Can I bring a plus-one or my family?', a: 'Find your name in the RSVP form and it will show who your invitation includes. If it includes a plus-one or your family, add their names there. They join you on each day you’re attending.' },
     { q: 'What should I wear?', a: '{dresscodes}' },
     { q: 'I’ve never been to an Indian wedding. What should I expect?', a: 'Lots of colour, music, food and dancing! Each celebration has its own feel: {expect} Come ready to celebrate, and don’t be shy about joining the dance floor.' },
     { q: 'Where should I stay?', a: 'We have a room block at {hotel} in Weehawken, New Jersey, at a group rate of $249 per night from August 25 to 28, 2027. Please book by Sunday, July 25, 2027 using the button on the Travel page or the home page.' },

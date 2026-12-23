@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Cormorant+SC:wght@500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="art/door-left.webp">
   <link rel="preload" as="image" href="art/door-right.webp">
-  <link rel="stylesheet" href="styles.css?v=55">
+  <link rel="stylesheet" href="styles.css?v=56">
   <script>document.documentElement.classList.add('js', 'locked');</script>
 </head>
 <body>
@@ -144,16 +144,41 @@
     <p class="deadline reveal">Kindly respond by <span data-bind="rsvp.deadlineLabel">June 1, 2027</span></p>
 
     <form class="rsvp-form reveal" id="rsvp-form" novalidate>
-      <div class="field">
-        <label for="f-name">Your full name</label>
-        <input id="f-name" name="name" type="text" autocomplete="name" required>
-        <p class="error" id="e-name" hidden>Please enter your full name.</p>
+      <div class="field name-search">
+        <label for="f-name" id="l-name">Your name</label>
+        <input id="f-name" name="name" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" required
+          role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="name-matches" aria-describedby="name-hint">
+        <ul class="matches" id="name-matches" role="listbox" aria-labelledby="l-name" hidden></ul>
+        <p class="hint" id="name-hint" aria-live="polite">Start typing your first or last name, then choose it from the list.</p>
+        <p class="error" id="e-name" hidden role="alert">Please choose your name from the list.</p>
       </div>
+
+      <div id="rsvp-rest" hidden>
+      <p class="found" id="found-note" tabindex="-1"></p>
       <div class="field">
         <label for="f-email">Email</label>
         <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required>
         <p class="error" id="e-email" hidden>Please enter a valid email address.</p>
       </div>
+      <fieldset class="choice" id="fs-party">
+        <legend>Who’s coming with you?</legend>
+        <div class="pills" id="party-pills"></div>
+        <p class="error" id="e-party" hidden>Please choose who’s coming with you.</p>
+      </fieldset>
+      <div class="field" id="plus-one-name" hidden>
+        <label for="f-plusname">Plus-one’s full name</label>
+        <input id="f-plusname" name="plusOneName" type="text" maxlength="80" autocomplete="off">
+        <p class="hint">Your plus-one joins you on every day you’re attending.</p>
+        <p class="error" id="e-plusOneName" hidden>Please enter your plus-one’s full name.</p>
+      </div>
+      <div class="field" id="family-block" hidden>
+        <p class="field-title" id="family-title">Family members coming with you</p>
+        <p class="hint" id="family-hint"></p>
+        <div id="family-list" role="group" aria-labelledby="family-title"></div>
+        <button class="add-person" type="button" id="family-add">+ Add another person</button>
+        <p class="error" id="e-family" hidden>Please enter the full name of at least one family member.</p>
+      </div>
+
       <!-- spam trap: real guests never see or fill this -->
       <div class="hp" aria-hidden="true">
         <label for="f-website">Website</label>
@@ -162,25 +187,9 @@
 
       <div id="rsvp-days"></div>
 
-      <div id="plus-one-block">
-        <fieldset class="choice" id="fs-plusone">
-          <legend>Bringing a plus-one?</legend>
-          <div class="pills">
-            <label><input type="radio" name="plusOne" value="Yes"><span>Yes</span></label>
-            <label><input type="radio" name="plusOne" value="No"><span>No</span></label>
-          </div>
-          <p class="error" id="e-plusOne" hidden>Please choose Yes or No.</p>
-        </fieldset>
-        <div class="field" id="plus-one-name" hidden>
-          <label for="f-plusname">Plus-one’s full name</label>
-          <input id="f-plusname" name="plusOneName" type="text" autocomplete="off">
-          <p class="hint">Your plus-one joins you on every day you’re attending.</p>
-          <p class="error" id="e-plusOneName" hidden>Please enter your plus-one’s full name.</p>
-        </div>
-      </div>
-
       <p class="error form-error" id="e-form" hidden role="alert"></p>
       <button class="btn btn-primary" type="submit" id="rsvp-submit">Send RSVP</button>
+      </div>
     </form>
 
     <div class="rsvp-done" id="rsvp-done" hidden tabindex="-1">
@@ -205,6 +214,6 @@
 
 </main>
 <script src="event-data.js?v=34"></script>
-<script src="gate.js?v=4" data-then="app.js?v=36"></script>
+<script src="gate.js?v=4" data-then="app.js?v=37"></script>
 </body>
 </html>
